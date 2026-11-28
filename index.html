@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toni's Learning Path: from first commit to AI agents</title>
+<meta name="description" content="A timeline of the small projects I built while learning to code with AI, from my first Git commit to multi-agent systems.">
+<meta property="og:title" content="Toni's Learning Path">
+<meta property="og:description" content="From my first Git commit to building AI agents, one small project at a time.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f6f2ea;
+    --paper: #fffdf8;
+    --ink: #22201c;
+    --muted: #6b645a;
+    --line: #d9d1c3;
+    --accent: #c2541f;
+    --accent-soft: #f5e0d3;
+    --future: #8a8377;
+    --shadow: 0 1px 2px rgba(40,30,20,.06), 0 6px 20px rgba(40,30,20,.06);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17150f;
+      --paper: #211e17;
+      --ink: #eee8dc;
+      --muted: #a79f90;
+      --line: #3a352a;
+      --accent: #ec8a55;
+      --accent-soft: #3b2619;
+      --future: #8f877a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Hero ---------- */
+  header.hero { padding-top: 96px; padding-bottom: 40px; text-align: center; }
+  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 60px); line-height: 1.08; margin: 14px auto 18px; max-width: 22ch; letter-spacing: -.01em; }
+  .lede { max-width: 60ch; margin: 0 auto; color: var(--muted); font-size: 19px; }
+  .background { max-width: 640px; margin: 32px auto 0; text-align: left; background: var(--paper);
+                border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; box-shadow: var(--shadow); }
+  .background p { margin: 0 0 12px; font-size: 16px; }
+  .background .tags { margin: 0; }
+  .bg-label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .stop.milestone .dot { border-radius: 4px; transform: rotate(45deg); }
+  .stats { display: flex; justify-content: center; gap: 40px; margin: 40px 0 0; padding: 0; list-style: none; flex-wrap: wrap; }
+  .stats b { display: block; font-family: var(--serif); font-size: 34px; color: var(--ink); line-height: 1.1; }
+  .stats span { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .scroll-hint { margin-top: 48px; font-size: 14px; color: var(--muted); }
+
+  /* ---------- Timeline ---------- */
+  .timeline { position: relative; padding: 40px 0 20px; }
+  svg.path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  svg.path path { fill: none; stroke-width: 3; stroke-linecap: round; }
+  .p-base { stroke: var(--line); }
+  .p-done { stroke: var(--accent); }
+  .p-future { stroke: var(--future); stroke-dasharray: 2 9; }
+
+  .chapter { position: relative; text-align: center; margin: 56px 0 28px; }
+  .chapter:first-child { margin-top: 0; }
+  .chapter-label {
+    display: inline-block; background: var(--bg); padding: 6px 16px; position: relative; z-index: 1;
+    font-family: var(--serif); font-size: 22px; font-weight: 600;
+  }
+  .chapter-label small { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+  .stop { display: grid; grid-template-columns: 1fr 160px 1fr; align-items: center; margin: 0 0 36px; position: relative; }
+  .stop .dot { grid-column: 2; grid-row: 1; width: 22px; height: 22px; border-radius: 50%; position: relative; z-index: 1;
+               background: var(--accent); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+  .stop.left  .dot { justify-self: start; margin-left: 24px; }
+  .stop.right .dot { justify-self: end;   margin-right: 24px; }
+  .stop.left  .card { grid-column: 1; }
+  .stop.right .card { grid-column: 3; }
+  .stop .card { grid-row: 1; }
+  .stop.now  .dot { background: var(--bg); box-shadow: 0 0 0 2px var(--accent); animation: pulse 2.2s ease-out infinite; }
+  .stop.now  .dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+  .stop.next .dot { background: var(--bg); box-shadow: 0 0 0 2px var(--future); }
+  .stop.paused .dot { background: var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+  .stop.paused .dot::after { content: ""; position: absolute; inset: 3px; background:
+    linear-gradient(90deg, var(--accent) 0 35%, transparent 35% 65%, var(--accent) 65%); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+                     70%,100% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 14px transparent; } }
+
+  .card {
+    background: var(--paper); border-radius: 14px; padding: 22px 24px 20px; box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease;
+  }
+  .stop.visible .card { opacity: 1; transform: none; }
+  .stop.next .card { background: transparent; border-style: dashed; box-shadow: none; }
+  .meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .03em; }
+  .badge { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .badge.next { background: transparent; color: var(--future); border: 1px solid var(--line); }
+  .card h3 { font-family: var(--serif); font-size: 24px; line-height: 1.2; margin: 6px 0 6px; font-weight: 600; }
+  .card .what { margin: 0 0 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .tags li { font-size: 12.5px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink); background: var(--bg); }
+  .story { border-left: 3px solid var(--accent-soft); padding-left: 14px; margin: 0; color: var(--muted); font-size: 15.5px; }
+  .story b { color: var(--ink); font-weight: 600; display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 2px; }
+  .links { margin: 14px 0 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+
+  /* ---------- Toolbox + footer ---------- */
+  section.toolbox { padding: 40px 0 24px; text-align: center; }
+  section.toolbox h2, section.cta h2 { font-family: var(--serif); font-size: 32px; margin: 0 0 8px; font-weight: 600; }
+  section.toolbox p, section.cta p { color: var(--muted); margin: 0 auto 24px; max-width: 56ch; }
+  .toolbox-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; text-align: left; }
+  .group { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .group h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .group .tags { margin: 0; }
+  section.cta { text-align: center; padding: 48px 0 32px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; margin: 4px; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 32px 0 56px; }
+
+  /* Running skill counter */
+  .counter { position: fixed; right: 20px; bottom: 20px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow);
+             border-radius: 99px; padding: 8px 16px; font-size: 14px; color: var(--muted); opacity: 0; transition: opacity .3s; z-index: 5; }
+  .counter.show { opacity: 1; }
+  .counter b { color: var(--accent); font-size: 16px; }
+
+  /* ---------- Mobile: straight line on the left ---------- */
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    header.hero { padding-top: 64px; padding-bottom: 24px; }
+    .stats { gap: 24px; }
+    .stop { grid-template-columns: 36px 1fr; margin-bottom: 24px; }
+    .stop .dot, .stop.left .dot, .stop.right .dot { grid-column: 1; justify-self: start; margin: 0; }
+    .stop.left .card, .stop.right .card { grid-column: 2; }
+    .chapter { text-align: left; padding-left: 26px; margin: 40px 0 20px; }
+    .card { padding: 18px 18px 16px; }
+    .card h3 { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card { opacity: 1; transform: none; transition: none; }
+    .stop.now .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="eyebrow">A learning journal</div>
+  <!-- EDIT: your own headline and intro -->
+  <h1>From my first commit to building AI agents</h1>
+  <p class="lede">
+    I made a couple of test commits back in March 2026, but everything really started on
+    September 8, 2026, when the Muse agent was released and I saw what autonomous agents can
+    actually do. This page is the path from there to building my own agents, told through the
+    small projects I built along the way with Claude Code as my pair programmer and tutor. Each
+    stop has what I built, what I learned and what was hard.
+  </p>
+  <aside class="background">
+    <div class="bg-label">My background</div>
+    <p><b>Senior Consultant at a major multi-entity financial institution</b>, with 5 years in the
+       financial technology industry. My expertise is settlements, all on Murex, and I know how
+       to build and deliver within a CI/CD framework:</p>
+    <ul class="tags">
+      <li>Murex</li><li>Settlements</li><li>SWIFT messaging</li><li>Back office</li><li>Trade confirmations</li><li>MarkitWire</li><li>CI/CD</li>
+    </ul>
+  </aside>
+  <ul class="stats" id="stats"></ul>
+  <div class="scroll-hint">Scroll to follow the path ↓</div>
+</header>
+
+<main class="wrap">
+  <div class="timeline" id="timeline">
+    <svg class="path" aria-hidden="true">
+      <path class="p-base" id="pBase"/>
+      <path class="p-done" id="pDone"/>
+      <path class="p-future" id="pFuture"/>
+    </svg>
+  </div>
+
+  <section class="toolbox">
+    <h2>My toolbox so far</h2>
+    <p>Every skill from the path above, grouped by area.</p>
+    <div class="toolbox-groups" id="toolbox"></div>
+  </section>
+
+  <section class="cta">
+    <h2>Try the courses yourself</h2>
+    <p>I wrote five hands-on LangGraph courses while learning. They are free to download, and
+       Course 1 needs no API key.</p>
+    <a class="btn" href="https://github.com/toniphone-source/LangGraph_CustomCourse/archive/refs/heads/main.zip">Download all courses (.zip)</a>
+    <a class="btn ghost" href="https://github.com/toniphone-source/LangGraph_CustomCourse">View on GitHub</a>
+  </section>
+</main>
+
+<footer>
+  Built by Toni · Last updated November 2026 · <a href="https://github.com/toniphone-source">github.com/toniphone-source</a>
+</footer>
+
+<div class="counter" id="counter" aria-live="polite"><b id="countNum">0</b> skills collected</div>
+
+<script>
+/* =====================================================================
+   EDIT YOUR STORY HERE
+   Each stop has:
+     date     – shown on the card
+     title    – project name
+     what     – one or two sentences, written for a non-technical reader
+     skills   – short tags; each one is counted once in the toolbox
+     story    – "the hard part": what went wrong or what finally clicked
+     status   – "done", "now" (in progress) or "next" (coming up)
+     links    – optional list of { label, href }
+     milestone  – optional: true for a moment that isn't a project (diamond dot, not counted as a project)
+     storyLabel – optional: replaces the "The hard part" heading
+   Chapters group the stops. The order here is the order on the page.
+   ===================================================================== */
+const COURSES = "https://github.com/toniphone-source/LangGraph_CustomCourse";
+
+const CHAPTERS = [
+  {
+    kicker: "Chapter 1",
+    title: "First steps",
+    stops: [
+      {
+        date: "March 2026",
+        title: "My first commits",
+        what: "I set up Git, VS Code and Claude Code and learned how to save my work with commits and push it to GitHub.",
+        skills: ["Git", "GitHub", "VS Code", "Claude Code"],
+        story: "Commits, branches and remotes felt like a foreign language. My first two commits were literally called \"TEST\". The moment it clicked was realising Git is just a history of save points I can always go back to, which made me much less afraid of breaking things.",
+        status: "done",
+      },
+    ],
+  },
+  {
+    kicker: "Chapter 2",
+    title: "The spark and my first agent",
+    stops: [
+      {
+        date: "September 8, 2026",
+        title: "The Muse agent is released",
+        what: "Seeing the Muse agent in action is when I realised what autonomous agents are actually capable of: not just answering questions, but planning and finishing real tasks on their own.",
+        skills: [],
+        storyLabel: "Why it mattered",
+        story: "In settlements, a big part of the day is checking, matching and following up: repetitive, rule-based work across many systems. Watching an agent work on its own made me see how much of that could change, and I wanted to understand how these agents are built, not just use them. Everything below started here.",
+        status: "done",
+        milestone: true,
+      },
+      {
+        date: "November 10, 2026",
+        title: "Txt Summarizer agent",
+        what: "An agent that runs on my PC every 15 minutes. It picks up new text files from a shared folder, writes a one-line summary of each one and emails it through Outlook. No one has to press a button.",
+        skills: ["AI agents", "Claude Code headless", "PowerShell", "Task Scheduler", "Outlook automation", "Agent rules (CLAUDE.md)", "Sub-agents", "Automated tests", "Cost limits"],
+        story: "The hard part wasn't the summarizing, it was making it reliable without me watching. I added a checker sub-agent, strict rules about which files it can touch, tests, spending caps and alerts when something fails. That taught me that an agent you can trust is mostly guardrails.",
+        status: "done",
+      },
+    ],
+  },
+  {
+    kicker: "Chapter 3",
+    title: "Aiming big",
+    stops: [
+      {
+        date: "November 2026",
+        title: "Affiliate Video Agent",
+        what: "An agent that finds trending Walmart products, writes a 30-second hook-first script and renders a vertical video for Pinterest and TikTok, using only free, open-source tools.",
+        skills: ["Product APIs", "Scoring heuristics", "Script & hook writing", "Video rendering (FFmpeg)", "Quality checks", "Research & decision-making"],
+        story: "I got far: product scoring, scripts, rendering and quality checks all worked, with a rule to spend nothing until the videos were good enough. But I realised I was assembling pieces without really understanding how an agent's architecture fits together. So I pivoted and took one step back, to learn how agents are built from the ground up with LangGraph before coming back to this project.",
+        status: "paused",
+      },
+    ],
+  },
+  {
+    kicker: "Chapter 4",
+    title: "A step back: learning LangGraph",
+    stops: [
+      {
+        date: "November 2026",
+        title: "Course 1: Graphs from scratch",
+        what: "I learned how agents are structured, as a flowchart that runs, using plain Python first with no AI model and no cost.",
+        skills: ["Python", "LangGraph", "State & nodes", "Routing (conditional edges)", "Loops", "Checkpointer memory"],
+        story: "This is where the pivot started paying off. Starting without an AI model was the right call. Once I saw that an agent is just state moving through nodes, with if/else and while loops in between, the scary word \"agent\" turned into something I could draw on paper.",
+        status: "done",
+        links: [{ label: "Get the course →", href: COURSES }],
+      },
+      {
+        date: "November 2026",
+        title: "Course 2: Putting Claude in the graph",
+        what: "The same skeleton with a real brain: a chatbot that remembers the conversation, uses my Python functions as tools and asks a human before doing anything risky.",
+        skills: ["LLM calls", "Chat memory", "Tool use", "Human-in-the-loop approval"],
+        story: "Tools were the aha moment. The model doesn't run anything itself, it asks my code to run a function and then reads the result. Understanding that loop made agents feel a lot less like magic.",
+        status: "done",
+        links: [{ label: "Get the course →", href: COURSES }],
+      },
+      {
+        date: "November 2026",
+        title: "Course 3: Agent teams and a web UI",
+        what: "A team of agents where a router hands each message to the right specialist (shop, translator or general helper), behind a chat page anyone can open in a browser, with Approve and Decline buttons.",
+        skills: ["Multi-agent systems", "Subgraphs", "Flask", "Web chat UI", "HTML/JavaScript"],
+        story: "Connecting the browser to the agent and back meant understanding requests, responses and where state actually lives. I also made visual explainer pages that step through each graph, and drawing it is what made it make sense.",
+        status: "done",
+        links: [{ label: "Get the course →", href: COURSES }],
+      },
+    ],
+  },
+  {
+    kicker: "Chapter 5",
+    title: "Coming up",
+    stops: [
+      {
+        date: "Next",
+        title: "Course 4: RAG, answering from your documents",
+        what: "An assistant that answers questions from my own documents, cites its sources and says \"I don't know\" when the documents don't cover a question.",
+        skills: ["RAG", "Chunking", "Search & cosine similarity", "Agentic RAG"],
+        story: "What I want to get out of it: building the search engine myself in plain Python, so retrieval isn't a black box.",
+        status: "next",
+        links: [{ label: "Preview the course →", href: COURSES }],
+      },
+      {
+        date: "Next",
+        title: "Course 5: Agent Skills",
+        what: "Giving an agent skills: folders of know-how it discovers by itself and loads only when a question needs them. Adding an ability then means adding a folder.",
+        skills: ["Agent Skills (SKILL.md)", "Progressive disclosure", "Dynamic tools"],
+        story: "What I want to get out of it: understanding the machinery behind the skills I already use in Claude Code.",
+        status: "next",
+        links: [{ label: "Preview the course →", href: COURSES }],
+      },
+      {
+        date: "Later",
+        title: "What's next: my own multi-agent app",
+        what: "A personal project, still to be defined, built with LangGraph: a team of agents that work together, with a web UI so anyone can open it in a browser and use it.",
+        skills: [],
+        story: "It brings everything on this path together: the multi-agent architecture from Course 3, a real web interface, and a problem I choose myself. The path keeps going, and I'll add a new stop each time I finish something.",
+        status: "next",
+      },
+    ],
+  },
+];
+
+/* Toolbox grouping: any skill not listed here goes under "Other". */
+const GROUPS = {
+  "Foundations": ["Git", "GitHub", "VS Code", "Python", "PowerShell", "HTML/JavaScript", "Automated tests"],
+  "Web development": ["Flask", "Web chat UI"],
+  "AI & agents": ["Claude Code", "AI agents", "Claude Code headless", "Agent rules (CLAUDE.md)", "Sub-agents", "LLM calls", "Chat memory", "Tool use", "Human-in-the-loop approval", "Multi-agent systems", "Cost limits"],
+  "LangGraph": ["LangGraph", "State & nodes", "Routing (conditional edges)", "Loops", "Checkpointer memory", "Subgraphs"],
+  "Automation & media": ["Task Scheduler", "Outlook automation", "Product APIs", "Scoring heuristics", "Script & hook writing", "Video rendering (FFmpeg)", "Quality checks", "Research & decision-making"],
+};
+</script>
+
+<script>
+/* ---------- Rendering (no need to edit below) ---------- */
+const tl = document.getElementById("timeline");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let side = 0;
+const allStops = [];
+
+for (const ch of CHAPTERS) {
+  const h = document.createElement("div");
+  h.className = "chapter";
+  h.innerHTML = `<span class="chapter-label"><small>${esc(ch.kicker)}</small>${esc(ch.title)}</span>`;
+  tl.appendChild(h);
+  for (const s of ch.stops) {
+    const el = document.createElement("article");
+    el.className = `stop ${side++ % 2 ? "right" : "left"} ${s.status}${s.milestone ? " milestone" : ""}`;
+    const badge = s.status === "now" ? `<span class="badge">In progress</span>`
+                : s.status === "next" ? `<span class="badge next">Coming up</span>`
+                : s.status === "paused" ? `<span class="badge">Paused · pivoted</span>` : "";
+    const storyLabel = s.storyLabel || (s.status === "next" ? "Why" : "The hard part");
+    el.innerHTML = `
+      <div class="dot"></div>
+      <div class="card">
+        <div class="meta">${esc(s.date)} ${badge}</div>
+        <h3>${esc(s.title)}</h3>
+        <p class="what">${esc(s.what)}</p>
+        ${s.skills.length ? `<ul class="tags">${s.skills.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
+        <p class="story"><b>${storyLabel}</b>${esc(s.story)}</p>
+        ${s.links ? `<div class="links">${s.links.map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("")}</div>` : ""}
+      </div>`;
+    tl.appendChild(el);
+    allStops.push({ el, data: s });
+  }
+}
+
+/* Stats */
+const learned = new Set(allStops.filter(s => s.data.status !== "next").flatMap(s => s.data.skills));
+const built = allStops.filter(s => s.data.status !== "next" && !s.data.milestone).length;
+document.getElementById("stats").innerHTML =
+  `<li><b>${built}</b><span>projects</span></li>
+   <li><b>${learned.size}</b><span>skills learned</span></li>
+   <li><b>${CHAPTERS.length}</b><span>chapters</span></li>`;
+
+/* Toolbox */
+const placed = new Set(Object.values(GROUPS).flat());
+const other = [...learned].filter(k => !placed.has(k));
+const groups = { ...GROUPS, ...(other.length ? { Other: other } : {}) };
+document.getElementById("toolbox").innerHTML = Object.entries(groups)
+  .map(([name, list]) => [name, list.filter(k => learned.has(k))])
+  .filter(([, list]) => list.length)
+  .map(([name, list]) => `<div class="group"><h4>${esc(name)}</h4><ul class="tags">${list.map(k => `<li>${esc(k)}</li>`).join("")}</ul></div>`)
+  .join("");
+
+/* The winding line: a smooth curve through every dot */
+const pBase = document.getElementById("pBase"), pDone = document.getElementById("pDone"), pFuture = document.getElementById("pFuture");
+const lastDoneIdx = allStops.map(s => s.data.status !== "next").lastIndexOf(true);
+
+function curve(pts) {
+  if (!pts.length) return "";
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
+    d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`;
+  }
+  return d;
+}
+let doneLen = 0;
+function layout() {
+  const box = tl.getBoundingClientRect();
+  const pts = allStops.map(({ el }) => {
+    const r = el.querySelector(".dot").getBoundingClientRect();
+    return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
+  });
+  // Lead-in from the top of the timeline to the first dot
+  const start = { x: pts[0].x, y: 0 };
+  const done = [start, ...pts.slice(0, lastDoneIdx + 1)];
+  const future = pts.slice(lastDoneIdx);
+  pBase.setAttribute("d", curve(done));
+  pDone.setAttribute("d", curve(done));
+  pFuture.setAttribute("d", curve(future));
+  doneLen = pDone.getTotalLength();
+  pDone.style.strokeDasharray = doneLen;
+  onScroll();
+}
+
+/* Draw the solid line as you scroll */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function onScroll() {
+  if (reduce) { pDone.style.strokeDashoffset = 0; return; }
+  const box = tl.getBoundingClientRect();
+  const doneBottom = pDone.getBBox().y + pDone.getBBox().height;
+  const progress = Math.min(1, Math.max(0, (innerHeight * 0.7 - box.top) / doneBottom));
+  pDone.style.strokeDashoffset = doneLen * (1 - progress);
+}
+
+/* Reveal cards and count skills as they appear */
+const counted = new Set();
+const counter = document.getElementById("counter"), countNum = document.getElementById("countNum");
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    e.target.classList.add("visible");
+    const s = allStops.find(x => x.el === e.target).data;
+    if (s.status !== "next") s.skills.forEach(k => counted.add(k));
+    countNum.textContent = counted.size;
+    counter.classList.toggle("show", counted.size > 0);
+    io.unobserve(e.target);
+  }
+}, { rootMargin: "0px 0px -15% 0px" });
+allStops.forEach(s => io.observe(s.el));
+
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", layout);
+new ResizeObserver(layout).observe(tl);
+layout();
+</script>
+</body>
+</html>
