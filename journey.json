@@ -1,0 +1,263 @@
+{
+  "updated": "2026-11-27",
+  "activity": null,
+  "chapters": [
+    {
+      "id": "first-steps",
+      "kicker": "Chapter 1",
+      "title": "First steps",
+      "stops": [
+        {
+          "id": "my-first-commits",
+          "date": "March 2026",
+          "title": "My first commits",
+          "what": "I set up Git, VS Code and Claude Code and learned how to save my work with commits and push it to GitHub.",
+          "skills": [
+            "Git",
+            "GitHub",
+            "VS Code",
+            "Claude Code"
+          ],
+          "story": "Commits, branches and remotes felt like a foreign language. My first two commits were literally called \"TEST\". The moment it clicked was realising Git is just a history of save points I can always go back to, which made me much less afraid of breaking things.",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "first-agent",
+      "kicker": "Chapter 2",
+      "title": "The spark and my first agent",
+      "stops": [
+        {
+          "id": "the-muse-agent-is-released",
+          "date": "September 8, 2026",
+          "title": "The Muse agent is released",
+          "what": "Seeing the Muse agent in action is when I realised what autonomous agents are actually capable of: not just answering questions, but planning and finishing real tasks on their own.",
+          "skills": [],
+          "storyLabel": "Why it mattered",
+          "story": "In settlements, a big part of the day is checking, matching and following up: repetitive, rule-based work across many systems. Watching an agent work on its own made me see how much of that could change, and I wanted to understand how these agents are built, not just use them. Everything below started here.",
+          "status": "done",
+          "milestone": true
+        },
+        {
+          "id": "txt-summarizer-agent",
+          "date": "November 10, 2026",
+          "title": "Txt Summarizer agent",
+          "what": "An agent that runs on my PC every 15 minutes. It picks up new text files from a shared folder, writes a one-line summary of each one and emails it through Outlook. No one has to press a button.",
+          "skills": [
+            "AI agents",
+            "Claude Code headless",
+            "PowerShell",
+            "Task Scheduler",
+            "Outlook automation",
+            "Agent rules (CLAUDE.md)",
+            "Sub-agents",
+            "Automated tests",
+            "Cost limits"
+          ],
+          "story": "The hard part wasn't the summarizing, it was making it reliable without me watching. I added a checker sub-agent, strict rules about which files it can touch, tests, spending caps and alerts when something fails. That taught me that an agent you can trust is mostly guardrails.",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "aiming-big",
+      "kicker": "Chapter 3",
+      "title": "Aiming big",
+      "stops": [
+        {
+          "id": "affiliate-video-agent",
+          "date": "November 2026",
+          "title": "Affiliate Video Agent",
+          "what": "An agent that finds trending Walmart products, writes a 30-second hook-first script and renders a vertical video for Pinterest and TikTok, using only free, open-source tools.",
+          "skills": [
+            "Product APIs",
+            "Scoring heuristics",
+            "Script & hook writing",
+            "Video rendering (FFmpeg)",
+            "Quality checks",
+            "Research & decision-making"
+          ],
+          "story": "I got far: product scoring, scripts, rendering and quality checks all worked, with a rule to spend nothing until the videos were good enough. But I realised I was assembling pieces without really understanding how an agent's architecture fits together. So I pivoted and took one step back, to learn how agents are built from the ground up with LangGraph before coming back to this project.",
+          "status": "paused"
+        }
+      ]
+    },
+    {
+      "id": "langgraph",
+      "kicker": "Chapter 4",
+      "title": "A step back: learning LangGraph",
+      "stops": [
+        {
+          "id": "langgraph-course",
+          "course": "langgraph-course",
+          "date": "November 2026",
+          "title": "Course 1: Graphs from scratch",
+          "what": "I learned how agents are structured, as a flowchart that runs, using plain Python first with no AI model and no cost.",
+          "skills": [
+            "Python",
+            "LangGraph",
+            "State & nodes",
+            "Routing (conditional edges)",
+            "Loops",
+            "Checkpointer memory"
+          ],
+          "story": "This is where the pivot started paying off. Starting without an AI model was the right call. Once I saw that an agent is just state moving through nodes, with if/else and while loops in between, the scary word \"agent\" turned into something I could draw on paper.",
+          "status": "done",
+          "links": [
+            {
+              "label": "Get the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
+          "id": "langgraph-course-2",
+          "course": "langgraph-course-2",
+          "date": "November 2026",
+          "title": "Course 2: Putting Claude in the graph",
+          "what": "The same skeleton with a real brain: a chatbot that remembers the conversation, uses my Python functions as tools and asks a human before doing anything risky.",
+          "skills": [
+            "LLM calls",
+            "Chat memory",
+            "Tool use",
+            "Human-in-the-loop approval"
+          ],
+          "story": "Tools were the aha moment. The model doesn't run anything itself, it asks my code to run a function and then reads the result. Understanding that loop made agents feel a lot less like magic.",
+          "status": "done",
+          "links": [
+            {
+              "label": "Get the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
+          "id": "langgraph-course-3",
+          "course": "langgraph-course-3",
+          "date": "November 2026",
+          "title": "Course 3: Agent teams and a web UI",
+          "what": "A team of agents where a router hands each message to the right specialist (shop, translator or general helper), behind a chat page anyone can open in a browser, with Approve and Decline buttons.",
+          "skills": [
+            "Multi-agent systems",
+            "Subgraphs",
+            "Flask",
+            "Web chat UI",
+            "HTML/JavaScript"
+          ],
+          "story": "Connecting the browser to the agent and back meant understanding requests, responses and where state actually lives. I also made visual explainer pages that step through each graph, and drawing it is what made it make sense.",
+          "status": "done",
+          "links": [
+            {
+              "label": "Get the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coming-up",
+      "kicker": "Chapter 5",
+      "title": "Coming up",
+      "stops": [
+        {
+          "id": "langgraph-course-4-rag",
+          "course": "langgraph-course-4-rag",
+          "date": "Next",
+          "title": "Course 4: RAG, answering from your documents",
+          "what": "An assistant that answers questions from my own documents, cites its sources and says \"I don't know\" when the documents don't cover a question.",
+          "skills": [
+            "RAG",
+            "Chunking",
+            "Search & cosine similarity",
+            "Agentic RAG"
+          ],
+          "story": "What I want to get out of it: building the search engine myself in plain Python, so retrieval isn't a black box.",
+          "status": "next",
+          "links": [
+            {
+              "label": "Preview the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
+          "id": "langgraph-course-5-skills",
+          "course": "langgraph-course-5-skills",
+          "date": "Next",
+          "title": "Course 5: Agent Skills",
+          "what": "Giving an agent skills: folders of know-how it discovers by itself and loads only when a question needs them. Adding an ability then means adding a folder.",
+          "skills": [
+            "Agent Skills (SKILL.md)",
+            "Progressive disclosure",
+            "Dynamic tools"
+          ],
+          "story": "What I want to get out of it: understanding the machinery behind the skills I already use in Claude Code.",
+          "status": "next",
+          "links": [
+            {
+              "label": "Preview the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
+          "id": "whats-next",
+          "date": "Later",
+          "title": "What's next: my own multi-agent app",
+          "what": "A personal project, still to be defined, built with LangGraph: a team of agents that work together, with a web UI so anyone can open it in a browser and use it.",
+          "skills": [],
+          "story": "It brings everything on this path together: the multi-agent architecture from Course 3, a real web interface, and a problem I choose myself. The path keeps going, and I'll add a new stop each time I finish something.",
+          "status": "next"
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "Foundations": [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Python",
+      "PowerShell",
+      "HTML/JavaScript",
+      "Automated tests"
+    ],
+    "Web development": [
+      "Flask",
+      "Web chat UI"
+    ],
+    "AI & agents": [
+      "Claude Code",
+      "AI agents",
+      "Claude Code headless",
+      "Agent rules (CLAUDE.md)",
+      "Sub-agents",
+      "LLM calls",
+      "Chat memory",
+      "Tool use",
+      "Human-in-the-loop approval",
+      "Multi-agent systems",
+      "Cost limits"
+    ],
+    "LangGraph": [
+      "LangGraph",
+      "State & nodes",
+      "Routing (conditional edges)",
+      "Loops",
+      "Checkpointer memory",
+      "Subgraphs"
+    ],
+    "Automation & media": [
+      "Task Scheduler",
+      "Outlook automation",
+      "Product APIs",
+      "Scoring heuristics",
+      "Script & hook writing",
+      "Video rendering (FFmpeg)",
+      "Quality checks",
+      "Research & decision-making"
+    ]
+  }
+}

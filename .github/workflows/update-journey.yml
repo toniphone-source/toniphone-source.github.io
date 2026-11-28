@@ -1,0 +1,161 @@
+name: Update journey page
+
+# Runs when the LangGraph course repo is pushed (it sends a "courses-pushed" signal),
+# once a day as a fallback, or by hand from the Actions tab.
+on:
+  repository_dispatch:
+    types: [courses-pushed]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+concurrency:
+  group: journey
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  # Job 1 runs the course self-checks. It runs exercise code, so it gets read-only access.
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: blog
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: toniphone-source/LangGraph_CustomCourse
+          ref: main
+          path: courses-main
+          persist-credentials: false
+
+      - name: Get the my-progress branch (if it exists)
+        run: |
+          url=https://github.com/toniphone-source/LangGraph_CustomCourse.git
+          if git ls-remote --exit-code --heads "$url" my-progress >/dev/null; then
+            git clone --quiet --depth 1 --branch my-progress "$url" courses-progress
+          else
+            echo "No my-progress branch yet."
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the course requirements
+        run: |
+          src=courses-progress; [ -d "$src" ] || src=courses-main
+          cat "$src"/langgraph-course*/requirements.txt | sed 's/^\xEF\xBB\xBF//' | tr -d '\r' \
+            | grep -vE '^\s*(#|$)' | grep -vE '^(markdown|pygments)' | sort -u > reqs.txt
+          cat reqs.txt
+          pip install --quiet -r reqs.txt
+
+      - name: Run the self-checks
+        run: |
+          python blog/agent/check_progress.py courses-main courses-progress > progress.json
+          cat progress.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: progress
+          path: progress.json
+
+  # Job 2 plans the change, lets Claude write any new card text, validates it and publishes.
+  update:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: toniphone-source/LangGraph_CustomCourse
+          ref: main
+          path: courses-main
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: progress
+          path: ${{ runner.temp }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Plan the update
+        id: plan
+        run: |
+          summary=$(python agent/plan_update.py "$RUNNER_TEMP/progress.json" journey.json "$RUNNER_TEMP/safe.json" "$RUNNER_TEMP/tasks.json")
+          cp journey.json "$RUNNER_TEMP/planned.json"
+          cp "$RUNNER_TEMP/tasks.json" agent-tasks.json
+          tasks=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/tasks.json")
+          echo "summary=$summary" >> "$GITHUB_OUTPUT"
+          echo "tasks=$tasks" >> "$GITHUB_OUTPUT"
+          echo "Plan: $summary ($tasks card(s) for Claude to write)"
+
+      - name: Write the new card text with Claude
+        id: claude
+        if: steps.plan.outputs.tasks != '0'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Follow the instructions in agent/WRITER.md exactly.
+            The tasks are in agent-tasks.json. The only file you may edit is journey.json.
+          claude_args: |
+            --max-turns 20
+            --allowedTools Read,Edit,Glob,Grep
+            --disallowedTools Bash,Write,NotebookEdit,WebFetch,WebSearch
+
+      - name: Validate (keep only the safe update if Claude's edit is rejected)
+        if: steps.plan.outputs.tasks != '0'
+        run: |
+          rm -f agent-tasks.json
+          ok=1
+          if [ "${{ steps.claude.outcome }}" != "success" ]; then
+            echo "::warning::The Claude step did not succeed."; ok=0
+          fi
+          other=$(git status --porcelain | awk '{print $2}' | grep -vx 'journey.json' || true)
+          if [ -n "$other" ]; then
+            echo "::warning::Files other than journey.json changed: $other"; ok=0
+          fi
+          if [ "$ok" = 1 ] && ! python agent/validate.py "$RUNNER_TEMP/planned.json" journey.json "$RUNNER_TEMP/tasks.json"; then
+            ok=0
+          fi
+          if [ "$ok" = 0 ]; then
+            git checkout -- .
+            git clean -fdq
+            cp "$RUNNER_TEMP/safe.json" journey.json
+            echo "::warning::Published only the activity and progress update. The next run will try the new cards again."
+          fi
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUMMARY: ${{ steps.plan.outputs.summary }}
+        run: |
+          rm -f agent-tasks.json
+          if git diff --quiet -- journey.json; then
+            echo "Nothing to update."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add journey.json
+          git commit -m "Journey agent: $SUMMARY"
+          git pull --rebase --quiet
+          git push
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null \
+            || echo "::notice::Could not request a Pages build; GitHub will build it from the push."
