@@ -1,6 +1,9 @@
 {
-  "updated": "2026-11-27",
-  "activity": null,
+  "updated": "2026-11-28",
+  "activity": {
+    "date": "2026-11-27",
+    "text": "Practising with my LangGraph courses"
+  },
   "chapters": [
     {
       "id": "first-steps",
