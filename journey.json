@@ -2,7 +2,7 @@
   "updated": "2026-11-29",
   "activity": {
     "date": "2026-11-29",
-    "text": "Updated the course materials: Add Courses 6-8 (harness, evals, Agent SDK) and walkthroughs for every module"
+    "text": "Finished Course 4: all 4 modules pass"
   },
   "chapters": [
     {
@@ -156,6 +156,28 @@
               "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
             }
           ]
+        },
+        {
+          "id": "langgraph-course-4-rag",
+          "course": "langgraph-course-4-rag",
+          "date": "November 2026",
+          "title": "Course 4: RAG, answering from your documents",
+          "what": "I built an assistant that answers questions from a coffee shop's documents and from my own notes. It finds the right passages itself, cites them, says \"I don't know\" when the documents don't cover a question, and checks that every source it cites really exists.",
+          "skills": [
+            "RAG",
+            "Chunking",
+            "Search & cosine similarity",
+            "Agentic RAG",
+            "Citations"
+          ],
+          "story": "What clicked was that retrieval is just search: split the documents into chunks, turn each one into word counts, and rank them by how close they are to the question. Building that search in plain Python before adding Claude made it clear that an answer can only be as good as the chunks it finds. Just as important is the opposite case: saying \"I don't know\" instead of guessing when nothing relevant comes back.",
+          "status": "done",
+          "links": [
+            {
+              "label": "Get the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
         }
       ]
     },
@@ -164,27 +186,6 @@
       "kicker": "Chapter 5",
       "title": "Coming up",
       "stops": [
-        {
-          "id": "langgraph-course-4-rag",
-          "course": "langgraph-course-4-rag",
-          "date": "Next",
-          "title": "Course 4: RAG, answering from your documents",
-          "what": "An assistant that answers questions from my own documents, cites its sources and says \"I don't know\" when the documents don't cover a question.",
-          "skills": [
-            "RAG",
-            "Chunking",
-            "Search & cosine similarity",
-            "Agentic RAG"
-          ],
-          "story": "What I want to get out of it: building the search engine myself in plain Python, so retrieval isn't a black box.",
-          "status": "next",
-          "links": [
-            {
-              "label": "Preview the course →",
-              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
-            }
-          ]
-        },
         {
           "id": "langgraph-course-5-skills",
           "course": "langgraph-course-5-skills",
@@ -270,6 +271,28 @@
           ]
         },
         {
+          "id": "langgraph-course-9-observability",
+          "course": "langgraph-course-9-observability",
+          "date": "Next",
+          "title": "Course 9: Cost, speed and debugging for agents",
+          "what": "How to see what an agent really does and costs: the price of every step and every task, where the time goes, how to debug a run that went wrong step by step, and how to make it several times cheaper without worse answers, with daily alerts to keep it that way.",
+          "skills": [
+            "Cost per task",
+            "Tracing",
+            "Debugging agents",
+            "Prompt caching",
+            "Monitoring & alerts"
+          ],
+          "story": "What I want to get out of it: being able to tell a customer exactly what their agent costs per task and why, and to fix it when it's too slow or too expensive.",
+          "status": "next",
+          "links": [
+            {
+              "label": "Preview the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
           "id": "whats-next",
           "date": "Later",
           "title": "What's next: my own multi-agent app",
@@ -306,7 +329,12 @@
       "Tool use",
       "Human-in-the-loop approval",
       "Multi-agent systems",
-      "Cost limits"
+      "Cost limits",
+      "RAG",
+      "Chunking",
+      "Search & cosine similarity",
+      "Agentic RAG",
+      "Citations"
     ],
     "LangGraph": [
       "LangGraph",
