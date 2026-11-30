@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "activity": {
-    "date": "2026-11-27",
-    "text": "Practising with my LangGraph courses"
+    "date": "2026-11-29",
+    "text": "Updated the course materials: Add Courses 6-8 (harness, evals, Agent SDK) and walkthroughs for every module"
   },
   "chapters": [
     {
@@ -197,6 +197,70 @@
             "Dynamic tools"
           ],
           "story": "What I want to get out of it: understanding the machinery behind the skills I already use in Claude Code.",
+          "status": "next",
+          "links": [
+            {
+              "label": "Preview the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
+          "id": "langgraph-course-6-harness",
+          "course": "langgraph-course-6-harness",
+          "date": "Next",
+          "title": "Course 6: Build an agent harness",
+          "what": "Building the safety layer around an agent myself: limits on steps and cost, rules for what it may and may not touch, a question to me before anything risky runs, and a log of every action. It is a small version of what Claude Code does around Claude.",
+          "skills": [
+            "Agent harness",
+            "Cost limits",
+            "Permissions & hooks",
+            "Human-in-the-loop approval",
+            "Context management"
+          ],
+          "story": "What I want to get out of it: knowing exactly what stops an agent from running away or breaking something, because that is the first thing anyone asks before they trust one.",
+          "status": "next",
+          "links": [
+            {
+              "label": "Preview the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
+          "id": "langgraph-course-7-evals",
+          "course": "langgraph-course-7-evals",
+          "date": "Next",
+          "title": "Course 7: Evals, or proving an agent works",
+          "what": "How to prove an agent works: a fixed set of test questions, automatic grading of both its answers and its actions, Claude as a grader that I check against my own grades, and a clear yes or no before a new version goes live.",
+          "skills": [
+            "Evals",
+            "Automated tests",
+            "LLM-as-judge",
+            "Release decisions"
+          ],
+          "story": "What I want to get out of it: being able to show evidence that an agent is reliable, not just a demo that looked fine once.",
+          "status": "next",
+          "links": [
+            {
+              "label": "Preview the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
+          "id": "langgraph-course-8-agent-sdk",
+          "course": "langgraph-course-8-agent-sdk",
+          "date": "Next",
+          "title": "Course 8: The Claude Agent SDK",
+          "what": "Building agents with the Claude Agent SDK, which is Claude Code as a library: my own tools, permission rules, checks that always run, specialist helper agents and spending limits, set up as options instead of code I write from scratch.",
+          "skills": [
+            "Claude Agent SDK",
+            "Custom tools (MCP)",
+            "Permissions & hooks",
+            "Sub-agents"
+          ],
+          "story": "What I want to get out of it: knowing when to use the ready-made harness and when to build my own, after doing both.",
           "status": "next",
           "links": [
             {
