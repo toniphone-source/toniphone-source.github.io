@@ -1,0 +1,230 @@
+{
+  "name": "Antonio Contreras",
+  "headline": "Applied AI for Fintech Operations",
+  "role": "Senior Operations Consultant at Murex",
+  "location": "Washington, DC, United States",
+  "from": "Santiago, Chile",
+  "openTo": "Open to Forward Deployed Engineer roles · onsite in Santiago, Chile or the US, or remote from Chile",
+  "email": "antonio.contreras@ug.uchile.cl",
+  "phone": "+56 9 8310 2560",
+  "linkedin": "https://www.linkedin.com/in/antonio-contreras-354897175",
+  "languages": "English (professional) · Spanish (native)",
+  "summary": "Client-facing fintech consultant with 5 years of experience. I take unstructured client requirements, structure them, and own delivery end to end. Today I lead the end-to-end settlement process for a Washington, DC-based multilateral financial institution, one of Murex's largest clients worldwide, and I build applied-AI tools on top of that work: LLM pipelines that turn unstructured inputs into structured outputs, and automations that pull many systems into one clear daily picture.",
+  "leaderboard": [
+    { "value": "US$1B", "label": "single transactions in the settlement flows I lead" },
+    { "value": "100s", "label": "SWIFT messages a day" },
+    { "value": "4", "label": "end-to-end go-lives delivered" },
+    { "value": "80%", "label": "cost cut by my securities settlement framework" },
+    { "value": "Top 10%", "label": "of Murex Americas, 2 of 4 years" },
+    { "value": "2 FTEs", "label": "of work done by my AI test pipeline" },
+    { "value": "~40 h", "label": "saved each month by my reporting automation" }
+  ],
+  "projects": [
+    {
+      "name": "AI Test-Campaign Automation",
+      "tag": "Agents · CI/CD",
+      "problem": "Preparing and running test campaigns was the most manual and demanding step of every Murex project.",
+      "built": "A pipeline of Claude agents, run under a CI/CD framework, that reads the requirements and then plays the whole test the way a project team would.",
+      "steps": [
+        { "t": "Read the requirements", "d": "Requirement documents and specifications from SharePoint and internal documentation become structured test cases." },
+        { "t": "Front office agent", "d": "Opens the system in a cloud test environment and books the trades, documenting every step." },
+        { "t": "Back office agent", "d": "Takes each trade, processes it, makes sure the back-office checks are met, and documents everything." },
+        { "t": "Acceptance check", "d": "Checks each assigned test against its acceptance criteria and flags it as done or error." },
+        { "t": "Human review", "d": "A consultant fixes the errors and only double-checks what was flagged as done." }
+      ],
+      "impact": [
+        "Work equivalent to 2 FTEs with 2 years of experience.",
+        "Runs on about a third of a $10/month GitHub Copilot Pro plan: roughly 500 AI credits, about US$5 of usage a month."
+      ],
+      "stack": ["Claude", "GitHub Copilot", "CI/CD", "SharePoint", "Murex MX.3 test environment"]
+    },
+    {
+      "name": "Daily Management Reporting Automation",
+      "tag": "Data consolidation",
+      "problem": "Management needed one clear daily picture of where delivery stands, but the information was spread across many systems and inboxes.",
+      "built": "An automation that collects the status from every source and consolidates it into a single daily report.",
+      "steps": [
+        { "t": "Collect", "d": "Pega cases, Jira tickets, email inboxes and operational dashboards." },
+        { "t": "Consolidate", "d": "Merge everything into one consistent structure and summarise it." },
+        { "t": "Report", "d": "One daily report that shows management where delivery stands." }
+      ],
+      "impact": [
+        "Saves about 40 hours a month.",
+        "Clearer and more consistent than the same report done by hand.",
+        "Uses about a quarter of the test pipeline's AI credits: roughly 125 credits, about US$1.25 a month."
+      ],
+      "stack": ["Claude", "GitHub Copilot", "Pega", "Jira", "Email"]
+    },
+    {
+      "name": "LLM & LangGraph course set",
+      "tag": "Self-directed learning",
+      "problem": "I wanted to build agents properly, not just use them.",
+      "built": "A personal curriculum of lectures and Python exercises, built with Claude, that takes me from graph basics to agent harnesses, evals, the Claude Agent SDK, and cost and debugging.",
+      "steps": [],
+      "impact": [],
+      "stack": ["Python", "LangGraph", "Claude", "Claude Agent SDK"],
+      "learning": true
+    }
+  ],
+  "fit": [
+    { "skill": "Sit with the customer", "proof": "Onsite and client-facing at one of Murex's largest clients worldwide: the first point of contact for all Operations topics." },
+    { "skill": "Turn messy requirements into a working system", "proof": "I gather requirements from stakeholders in unstructured form, turn them into Murex MX.3 configuration, and defend the design in stakeholder meetings." },
+    { "skill": "Ship end to end", "proof": "4 go-lives with client Operations teams of 70+, 30+, 3 and 2 people. The smaller ones shipped on time, on budget, with no support needed after go-live." },
+    { "skill": "Build with LLMs", "proof": "An agent pipeline that runs whole test campaigns, and a reporting automation over four kinds of sources, both self-driven and in daily use." },
+    { "skill": "Make it reusable", "proof": "A framework for building complex securities settlement messages that cut total cost by 80% and is now reused at other clients." },
+    { "skill": "Lift the people around me", "proof": "Mentor to 5 junior consultants, trained an external consultant on SWIFT, and created a pilot AI training at Murex." }
+  ],
+  "seasons": [
+    {
+      "club": "Murex",
+      "short": "Murex",
+      "period": "Sep 2022 – present",
+      "since": "2022-09",
+      "where": "Santiago, Chile → Washington, DC",
+      "home": true,
+      "highlights": [
+        "Delivered 4 end-to-end go-lives with client Operations teams of 70+, 30+, 3 and 2 people.",
+        "On the largest engagements, personally delivered the workload of 2 FTEs over 3 years.",
+        "Ranked in the top 10% of Murex Americas in 2 of 4 years, and rated top performer in 2026."
+      ],
+      "rounds": [
+        {
+          "title": "Senior Operations Consultant",
+          "short": "Senior",
+          "dates": "Nov 2026 – present",
+          "year": 2026,
+          "place": "Washington DC–Baltimore area",
+          "country": "US",
+          "notes": [
+            "End-to-end lead for the settlement process across the entire payment infrastructure of a Washington, DC-based multilateral financial institution, one of Murex's largest clients worldwide.",
+            "Configure and validate Murex MX.3 for SWIFT payment and settlement flows: hundreds of messages a day, with single transactions up to US$1 billion."
+          ]
+        },
+        {
+          "title": "Operations Consultant",
+          "short": "Murex DC",
+          "dates": "Jan 2025 – Nov 2026",
+          "year": 2025,
+          "place": "Washington, DC",
+          "country": "US",
+          "notes": [
+            "The first person from the Chilean office to be relocated to Washington, DC.",
+            "Onsite and client-facing: the first point of contact for all Operations topics.",
+            "Main contributor to the design, build and testing of all Cash (MT and ISO 20022) and Securities Settlement (MT) flows, with outstanding feedback from both the client and Murex.",
+            "Gathered requirements from stakeholders in unstructured form, structured them into MX.3 configuration, and owned delivery end to end."
+          ]
+        },
+        {
+          "title": "Operations Consultant",
+          "short": "Murex",
+          "dates": "Sep 2022 – Dec 2024",
+          "year": 2022,
+          "place": "Santiago, Chile",
+          "country": "CL",
+          "notes": [
+            "Stream lead on 2 projects, from design through build and test, and stream member on a third.",
+            "Modules: Collateral, Settlements, ISO 20022 (main point of contact for LATAM), Confirmations, Post-trade lifecycle and MarkitWire.",
+            "Created a framework for building complex securities settlement messages that cut total cost by 80% and is now reused at other clients.",
+            "Mentored other consultants, supported BAU clients, ran capitalisation initiatives, created a pilot AI training and was part of the solidarity committee."
+          ]
+        }
+      ]
+    },
+    {
+      "club": "Santander Asset Management",
+      "short": "Santander",
+      "title": "Risk Analyst",
+      "period": "Aug 2022",
+      "year": 2022,
+      "place": "Santiago, Chile",
+      "country": "CL",
+      "notes": [
+        "Risk analysis for the asset management business, using Python for data analysis.",
+        "Audited that front-office deals met internal and regulatory risk limits, and automated some reporting files."
+      ]
+    },
+    {
+      "club": "PentaVida",
+      "short": "PentaVida",
+      "title": "Investment Processes Analyst",
+      "period": "Jun 2021 – Jul 2022",
+      "year": 2021,
+      "place": "Las Condes, Santiago, Chile",
+      "country": "CL",
+      "notes": [
+        "Supported the investment processes and daily operations of the investment area of a life insurance company.",
+        "Checked the valuation of the FX hedging derivatives portfolio, and produced regulatory limit (NCG 200, NCG 152) and FX hedge reports.",
+        "Used Python extensively for data processing and process automation, replacing Excel.",
+        "Ranked top performer of the area."
+      ]
+    },
+    {
+      "club": "Independent financial consultant",
+      "short": "Research",
+      "title": "Research Assistant",
+      "period": "Oct 2019 – May 2020",
+      "year": 2019,
+      "place": "Santiago, Chile",
+      "country": "CL",
+      "early": true,
+      "notes": [
+        "Built credit risk models to IFRS 9 standards and predictive models for risk variables, from consolidated databases."
+      ]
+    },
+    {
+      "club": "Finning",
+      "short": "Finning",
+      "title": "Financial Analyst",
+      "period": "Jan 2018 – Mar 2018",
+      "year": 2018,
+      "place": "Santiago, Chile",
+      "country": "CL",
+      "early": true,
+      "notes": [
+        "Updated the financial report for all Finning South America branches and built a new report to spot overspending on travel allowances."
+      ]
+    },
+    {
+      "club": "J-PAL (Abdul Latif Jameel Poverty Action Lab)",
+      "short": "J-PAL",
+      "title": "Database Assistant",
+      "period": "Jul 2016 – Aug 2016",
+      "year": 2016,
+      "place": "Santiago, Chile",
+      "country": "CL",
+      "early": true,
+      "notes": [
+        "Digitised and cross-checked survey databases, and coordinated the team doing it."
+      ]
+    }
+  ],
+  "academy": [
+    { "school": "Universidad de Chile", "degree": "M.S. in Applied Economics", "dates": "2020 – 2021" },
+    { "school": "Universidad de Chile", "degree": "Industrial Engineering", "dates": "2015 – 2020" }
+  ],
+  "trophies": [
+    { "title": "Top performer", "year": "Murex · 2026" },
+    { "title": "Top 10% of Murex Americas", "year": "2 of 4 years" },
+    { "title": "Top performer of the area", "year": "PentaVida investments" },
+    { "title": "Best Mathematician of the Class", "year": "2014" }
+  ],
+  "bag": [
+    { "area": "AI & LLM", "skills": ["LangGraph", "LLM agents & tool calling", "Structured outputs", "Prompt engineering", "CI/CD for AI pipelines", "Copilot agents on business data"] },
+    { "area": "Programming", "skills": ["Python (intermediate–advanced)", "SQL"] },
+    { "area": "Platforms & domain", "skills": ["Murex MX.3 configuration", "SWIFT MT & ISO 20022", "Payments & settlements", "Collateral & confirmations", "Pega", "Jira"] },
+    { "area": "Client delivery", "skills": ["Requirements engineering", "Stakeholder management", "End-to-end delivery ownership", "Mentoring"] },
+    { "area": "Risk & finance", "skills": ["Risk analysis", "IFRS 9 credit risk", "FX hedge valuation", "Regulatory reporting"] },
+    { "area": "Languages", "skills": ["English (professional)", "Spanish (native)"] }
+  ],
+  "quotes": [
+    { "text": "Top performer in every position he has worked on, with top feedback from all stakeholders.", "by": "My manager at Murex" },
+    { "text": "Everyone knows your name on this floor, and it is a synonym of trust, high standards and proactiveness in moving things forward to a common goal.", "by": "Client feedback", "where": "Multilateral financial institution, Washington, DC" },
+    { "text": "You and your willingness to take on extra things without anyone asking, owning them and delivering them with excellent quality and on time, is what will lead you to a bright future in this or any organization.", "by": "Regional Head of Operations, Americas", "where": "Murex" }
+  ],
+  "interests": [
+    { "rank": "Challenger", "game": "League of Legends" },
+    { "rank": "Challenger", "game": "Teamfight Tactics" },
+    { "rank": "Masters 2", "game": "Brawl Stars" }
+  ],
+  "interestsNote": "Each is roughly the top 0.02% of ranked players."
+}
