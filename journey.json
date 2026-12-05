@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-05",
   "activity": {
-    "date": "2026-11-29",
-    "text": "Finished Course 4: all 4 modules pass"
+    "date": "2026-12-05",
+    "text": "Finished Course 6: all 4 modules pass"
   },
   "chapters": [
     {
@@ -178,6 +178,49 @@
               "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
             }
           ]
+        },
+        {
+          "id": "langgraph-course-5-skills",
+          "course": "langgraph-course-5-skills",
+          "date": "December 2026",
+          "title": "Course 5: Agent Skills",
+          "what": "I gave an agent skills: folders with a SKILL.md file that it finds by itself and opens only when a question needs them. Some skills bring their own tools, and I finished by writing a new skill of my own, a coffee brew-ratio calculator, that the agent picked up without any change to its code.",
+          "skills": [
+            "Agent Skills (SKILL.md)",
+            "Progressive disclosure",
+            "Dynamic tools",
+            "Tool use"
+          ],
+          "story": "The idea that clicked was progressive disclosure: the agent starts with only a short list of skill names and descriptions, and loads the full instructions when a question calls for them. That keeps the prompt small however many skills there are. It also showed me that the tools an agent can use do not have to be fixed: they can follow what is in its state.",
+          "status": "done",
+          "links": [
+            {
+              "label": "Get the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
+        },
+        {
+          "id": "langgraph-course-6-harness",
+          "course": "langgraph-course-6-harness",
+          "date": "December 2026",
+          "title": "Course 6: Build an agent harness",
+          "what": "I built the safety layer around an agent myself: a step and cost budget, a tool runner that turns failures into messages Claude can read, rules for what it may touch, hooks, a question to me before anything risky runs, a log of every action, and compaction when the conversation gets too long. The final project was a small version of Claude Code.",
+          "skills": [
+            "Agent harness",
+            "Cost limits",
+            "Permissions & hooks",
+            "Human-in-the-loop approval",
+            "Context management"
+          ],
+          "story": "The hardest part was the permission check. When the agent pauses to ask me, LangGraph runs that step again from the top when I answer, so nothing with a side effect may happen before the question. I had to decide every call first, ask once, and only then run what was allowed. It made clear that the model only suggests actions and the harness decides what really happens.",
+          "status": "done",
+          "links": [
+            {
+              "label": "Get the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
         }
       ]
     },
@@ -186,48 +229,6 @@
       "kicker": "Chapter 5",
       "title": "Coming up",
       "stops": [
-        {
-          "id": "langgraph-course-5-skills",
-          "course": "langgraph-course-5-skills",
-          "date": "Next",
-          "title": "Course 5: Agent Skills",
-          "what": "Giving an agent skills: folders of know-how it discovers by itself and loads only when a question needs them. Adding an ability then means adding a folder.",
-          "skills": [
-            "Agent Skills (SKILL.md)",
-            "Progressive disclosure",
-            "Dynamic tools"
-          ],
-          "story": "What I want to get out of it: understanding the machinery behind the skills I already use in Claude Code.",
-          "status": "next",
-          "links": [
-            {
-              "label": "Preview the course →",
-              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
-            }
-          ]
-        },
-        {
-          "id": "langgraph-course-6-harness",
-          "course": "langgraph-course-6-harness",
-          "date": "Next",
-          "title": "Course 6: Build an agent harness",
-          "what": "Building the safety layer around an agent myself: limits on steps and cost, rules for what it may and may not touch, a question to me before anything risky runs, and a log of every action. It is a small version of what Claude Code does around Claude.",
-          "skills": [
-            "Agent harness",
-            "Cost limits",
-            "Permissions & hooks",
-            "Human-in-the-loop approval",
-            "Context management"
-          ],
-          "story": "What I want to get out of it: knowing exactly what stops an agent from running away or breaking something, because that is the first thing anyone asks before they trust one.",
-          "status": "next",
-          "links": [
-            {
-              "label": "Preview the course →",
-              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
-            }
-          ]
-        },
         {
           "id": "langgraph-course-7-evals",
           "course": "langgraph-course-7-evals",
@@ -334,7 +335,13 @@
       "Chunking",
       "Search & cosine similarity",
       "Agentic RAG",
-      "Citations"
+      "Citations",
+      "Agent Skills (SKILL.md)",
+      "Progressive disclosure",
+      "Dynamic tools",
+      "Agent harness",
+      "Permissions & hooks",
+      "Context management"
     ],
     "LangGraph": [
       "LangGraph",
