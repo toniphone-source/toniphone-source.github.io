@@ -4,34 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toni's Learning Path: from first commit to AI agents</title>
-<meta name="description" content="A timeline of the small projects I built while learning to code with AI, from my first Git commit to multi-agent systems.">
+<meta name="description" content="A round of golf, one hole at a time: the small projects I built while learning to code with AI, from my first Git commit to multi-agent systems.">
 <meta property="og:title" content="Toni's Learning Path">
-<meta property="og:description" content="From my first Git commit to building AI agents, one small project at a time.">
+<meta property="og:description" content="From my first Git commit to building AI agents, one hole at a time.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f2ea;
-    --paper: #fffdf8;
-    --ink: #22201c;
-    --muted: #6b645a;
-    --line: #d9d1c3;
-    --accent: #c2541f;
-    --accent-soft: #f5e0d3;
-    --future: #8a8377;
-    --shadow: 0 1px 2px rgba(40,30,20,.06), 0 6px 20px rgba(40,30,20,.06);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Golf club palette: scorecard cream, club green, flag red, and the course itself */
+    --bg: #f5f2e6;
+    --paper: #fffdf6;
+    --ink: #1d2b21;
+    --muted: #59695c;
+    --line: #dad7c5;
+    --accent: #1f5a3a;
+    --accent-soft: #e2eedf;
+    --flag: #cc3a2c;
+    --gold: #a97c1f;
+    --future: #7d8b80;
+    --wood: #7a4e2d;
+    --wood-dark: #5c3a20;
+    --wood-ink: #fbf3e6;
+    --hero-top: #d7ead6;
+    /* the course */
+    --rough: #5f9a4c;
+    --rough-2: #589246;
+    --fw-a: #8cc46c;
+    --fw-b: #81ba62;
+    --green: #ace08c;
+    --fringe: #93cc74;
+    --sand: #eedfb2;
+    --sand-edge: #d9c48c;
+    --water: #6cb4d8;
+    --water-edge: #4e9bc4;
+    --tree: #3b7837;
+    --tree-b: #2f6a2e;
+    --tree-hi: #56954b;
+    --cartpath: #f1e9d2;
+    --range: #98cd78;
+    --roof: #a84a35;
+    --stone: #e8dfcc;
+    --bag: #1f5a3a;
+    --bag-dark: #163f29;
+    --pocket: #c8b46a;
+    --bird: #1d2b21;
+    --map-ink: #ffffff;
+    --map-halo: #2c5a2a;
+    --shadow: 0 1px 2px rgba(20,40,25,.07), 0 6px 20px rgba(20,40,25,.08);
+    --serif: "Playfair Display", "Iowan Old Style", Georgia, serif;
+    --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #17150f;
-      --paper: #211e17;
-      --ink: #eee8dc;
-      --muted: #a79f90;
-      --line: #3a352a;
-      --accent: #ec8a55;
-      --accent-soft: #3b2619;
-      --future: #8f877a;
+      /* night golf */
+      --bg: #0f1712;
+      --paper: #172119;
+      --ink: #e6eee4;
+      --muted: #9db3a2;
+      --line: #2b3a2f;
+      --accent: #7fcf9b;
+      --accent-soft: #1d3626;
+      --flag: #ef6a55;
+      --gold: #e0b44e;
+      --future: #7f9184;
+      --wood: #6e4a2e;
+      --wood-dark: #523720;
+      --wood-ink: #f6ead8;
+      --hero-top: #0c1520;
+      --rough: #1d3b22;
+      --rough-2: #1a361f;
+      --fw-a: #285a2f;
+      --fw-b: #24532b;
+      --green: #35733c;
+      --fringe: #2e6635;
+      --sand: #8d8261;
+      --sand-edge: #6f6649;
+      --water: #2b5c7a;
+      --water-edge: #234d66;
+      --tree: #15361b;
+      --tree-b: #102c16;
+      --tree-hi: #23502a;
+      --cartpath: #8b8570;
+      --range: #2f6435;
+      --roof: #6b3326;
+      --stone: #4d483f;
+      --bag: #2b6a44;
+      --bag-dark: #1d4a30;
+      --pocket: #7a7046;
+      --bird: #cfd8d0;
+      --map-ink: #f2f5ef;
+      --map-halo: #0d1f10;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
     }
   }
@@ -39,174 +103,455 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.6 var(--sans);
+    font: 18px/1.6 var(--sans);
     -webkit-font-smoothing: antialiased;
   }
   a { color: var(--accent); }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h2.sec { font-family: var(--serif); font-size: 32px; margin: 0 0 8px; font-weight: 700; text-align: center; }
+  p.sec { color: var(--muted); margin: 0 auto 24px; max-width: 56ch; text-align: center; }
 
   /* ---------- Hero ---------- */
-  header.hero { padding-top: 96px; padding-bottom: 40px; text-align: center; }
-  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 60px); line-height: 1.08; margin: 14px auto 18px; max-width: 22ch; letter-spacing: -.01em; }
+  header.hero { padding-top: 80px; padding-bottom: 56px; text-align: center;
+                background: linear-gradient(180deg, var(--hero-top) 0%, var(--bg) 520px); }
+  .eyebrow { font: 700 13px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--flag); }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 5.6vw, 58px); line-height: 1.1; margin: 14px auto 18px; max-width: 22ch; }
   .lede { max-width: 60ch; margin: 0 auto; color: var(--muted); font-size: 19px; }
+
+  /* ---------- The course map (seen from above) ---------- */
+  .map-wrap { position: relative; max-width: 1240px; margin: 40px auto 0; padding: 0 20px; }
+  .map-scroll { border-radius: 20px; overflow-x: auto; overflow-y: hidden; box-shadow: var(--shadow); scrollbar-width: thin;
+                border: 6px solid var(--paper); }
+  svg.map { display: block; width: 100%; min-width: 900px; height: auto; background: var(--rough); }
+  .map .fw { fill: none; stroke: var(--fw-a); stroke-linecap: round; }
+  .map .fw-stripe { fill: none; stroke: var(--fw-b); stroke-linecap: butt; stroke-dasharray: 12 12; }
+  .map .fringe, .course-bg .fringe { fill: var(--fringe); }
+  .map .green, .course-bg .green { fill: var(--green); }
+  .map .cup, .course-bg .cup { fill: #1a1a1a; }
+  .map .sand, .course-bg .sand { fill: var(--sand); stroke: var(--sand-edge); stroke-width: 1.5; }
+  .map .water, .course-bg .water { fill: var(--water); stroke: var(--water-edge); stroke-width: 2; }
+  .map .ripple, .course-bg .ripple { fill: none; stroke: #fff; stroke-opacity: .5; stroke-width: 1.5; stroke-linecap: round; }
+  .map .tree, .course-bg .tree { fill: var(--tree); }
+  .map .tree-b, .course-bg .tree-b { fill: var(--tree-b); }
+  .map .tree-hi, .course-bg .tree-hi { fill: var(--tree-hi); }
+  .map .shade, .course-bg .shade { fill: #000; opacity: .16; }
+  .map .tee, .course-bg .tee { fill: var(--fringe); stroke: var(--fw-b); stroke-width: 1; }
+  .map .range { fill: var(--range); }
+  .map .ball, .course-bg .ball { fill: #fff; }
+  .map .creek-edge, .course-bg .creek-edge { fill: none; stroke: var(--water-edge); stroke-linecap: round; stroke-linejoin: round; }
+  .map .creek, .course-bg .creek { fill: none; stroke: var(--water); stroke-linecap: round; stroke-linejoin: round; }
+  .map .creek-hi, .course-bg .creek-hi { fill: none; stroke: #fff; stroke-opacity: .45; stroke-width: 1.6; stroke-dasharray: 6 16; stroke-linecap: round; animation: flow 3s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -44; } }
+  .map .bridge, .course-bg .bridge { fill: var(--wood); }
+  .map .plank, .course-bg .plank { stroke: var(--wood-dark); stroke-width: 1; }
+  .map .rail, .course-bg .rail { stroke: var(--wood-dark); stroke-width: 3; stroke-linecap: round; }
+  .map .stone, .course-bg .stone { fill: var(--stone); }
+  .map .roof, .course-bg .roof { fill: var(--roof); }
+  .map .ridge, .course-bg .ridge { fill: none; stroke: #000; stroke-opacity: .25; stroke-width: 2; }
+  .map .umb-a, .course-bg .umb-a { fill: var(--flag); }
+  .map .umb-b, .course-bg .umb-b { fill: #fff; }
+  .map .path-done { fill: none; stroke: var(--cartpath); stroke-width: 4; stroke-dasharray: 10 7; stroke-linecap: round; }
+  .map .path-next { fill: none; stroke: var(--cartpath); stroke-width: 3; stroke-dasharray: 1 9; stroke-linecap: round; opacity: .85; }
+  .map .pole, .course-bg .pole { stroke: #f4f4f0; stroke-width: 2; }
+  .map .flag, .course-bg .flag { fill: var(--flag); }
+  .map .flag-text { fill: #fff; font: 700 11px var(--sans); text-anchor: middle; }
+  .map .next-flag, .course-bg .next-flag { fill: #fff; fill-opacity: .85; }
+  .map .next-text { fill: var(--accent); font: 700 10px var(--sans); text-anchor: middle; }
+  .map .sign, .course-bg .sign { fill: var(--wood); }
+  .map .sign-text, .course-bg .sign-text { fill: var(--wood-ink); font: 700 9.5px var(--sans); text-anchor: middle; letter-spacing: .06em; }
+  .map .label { fill: var(--map-ink); font: 700 14px var(--serif); text-anchor: middle; paint-order: stroke; stroke: var(--map-halo); stroke-width: 3px; stroke-linejoin: round; }
+  .map .cloud { fill: #dfe6ea; opacity: .92; }
+  .map .drop { stroke: #8fc3e0; stroke-width: 2; stroke-linecap: round; animation: fall 1s linear infinite; }
+  .map .drop:nth-of-type(2n) { animation-delay: .4s; }
+  .map .future { opacity: .55; }
+  .map a { cursor: pointer; }
+  .map a:hover .flag, .map a:focus .flag { fill: var(--gold); }
+  .map .here { fill: var(--paper); stroke: var(--line); }
+  .map .here-text { fill: var(--ink); font: 700 12px var(--sans); text-anchor: middle; }
+  .map .cshadow { fill: #000; opacity: .12; animation: sweep 70s linear infinite; }
+  .map .cshadow.b { animation-duration: 95s; animation-delay: -40s; }
+  .map .cshadow.c { animation-duration: 120s; animation-delay: -80s; }
+  @keyframes sweep { from { transform: translateX(-520px); } to { transform: translateX(1720px); } }
+  .map .bird { fill: none; stroke: var(--bird); stroke-width: 1.6; stroke-linecap: round; animation: fly 32s linear infinite; }
+  .map .bird.b { animation-duration: 41s; animation-delay: -18s; }
+  @keyframes fly { from { transform: translate(-80px, 0); } to { transform: translate(1320px, -50px); } }
+  .map .spray { fill: none; stroke: #c9e8f7; stroke-width: 1.6; stroke-linecap: round; }
+  .map .sprinkler { transform-box: view-box; animation: spin 3.5s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .map .pop { transform-box: fill-box; transform-origin: 50% 100%; animation: pop .55s cubic-bezier(.3,1.6,.6,1) backwards; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .map .golfer-in { transform-box: fill-box; transform-origin: 50% 100%; animation: pop .6s cubic-bezier(.3,1.6,.6,1) 3s backwards; }
+  .map .here-in { transform-box: fill-box; transform-origin: 0 50%; animation: pop .5s cubic-bezier(.3,1.6,.6,1) 3.3s backwards; }
+  .map .golfer-hit { cursor: pointer; }
+  .map .fly-shadow { fill: #000; opacity: .25; }
+  @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }
+  .map .sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s ease-in-out infinite; }
+  .map .sparkle:nth-of-type(2) { animation-delay: .5s; }
+  @keyframes fall { from { transform: translateY(-4px); opacity: 1; } to { transform: translateY(8px); opacity: 0; } }
+  @keyframes wave { 0%,100% { transform: skewX(0); } 50% { transform: skewX(-12deg); } }
+  .map .flag, .course-bg .flag { transform-box: fill-box; transform-origin: 0 50%; animation: wave 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  .map .golfer { animation: bob 2.6s ease-in-out infinite; }
+  @keyframes cheers { 0%,55%,100% { transform: rotate(0); } 65% { transform: rotate(-10deg); } 80% { transform: rotate(4deg); } }
+  #toni .toast { transform-box: view-box; transform-origin: 84px 104px; animation: cheers 3.6s ease-in-out infinite; }
+  .map-tip { position: absolute; left: 0; top: 0; pointer-events: none; background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+             border-radius: 10px; padding: 6px 12px; font-size: 14px; line-height: 1.35; box-shadow: var(--shadow); white-space: nowrap;
+             transform: translate(-50%, calc(-100% - 16px)); opacity: 0; transition: opacity .15s; z-index: 3; text-align: center; }
+  .map-tip.show { opacity: 1; }
+  .map-tip b { color: var(--accent); display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .here-caption { margin: 14px auto 0; font-size: 16px; color: var(--muted); }
+  .here-caption b { color: var(--ink); }
+  .map-hint { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
+
   .background { max-width: 640px; margin: 32px auto 0; text-align: left; background: var(--paper);
                 border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; box-shadow: var(--shadow); }
-  .background p { margin: 0 0 12px; font-size: 16px; }
+  .background p { margin: 0 0 12px; font-size: 17px; }
   .background .tags { margin: 0; }
-  .bg-label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
-  .stop.milestone .dot { border-radius: 4px; transform: rotate(45deg); }
+  .bg-label { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--flag); font-weight: 700; margin-bottom: 6px; }
   .activity { display: inline-flex; align-items: center; gap: 8px; margin: 28px auto 0; padding: 7px 16px; border-radius: 99px;
-              background: var(--paper); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+              background: var(--paper); border: 1px solid var(--line); font-size: 15px; color: var(--muted); }
   .activity[hidden] { display: none; }
-  .activity b { color: var(--ink); font-weight: 600; }
-  .activity i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: blink 2s ease-in-out infinite; }
+  .activity b { color: var(--ink); font-weight: 700; }
+  .activity i { width: 8px; height: 8px; border-radius: 50%; background: var(--flag); animation: blink 2s ease-in-out infinite; flex: none; }
   @keyframes blink { 50% { opacity: .3; } }
-  .progress { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; margin: -4px 0 14px; }
+  .progress { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); font-weight: 600; margin: -4px 0 14px; }
   .progress .bar { flex: 1; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
   .progress .bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
   .load-error { text-align: center; color: var(--muted); padding: 40px 0; }
   .stats { display: flex; justify-content: center; gap: 40px; margin: 40px 0 0; padding: 0; list-style: none; flex-wrap: wrap; }
-  .stats b { display: block; font-family: var(--serif); font-size: 34px; color: var(--ink); line-height: 1.1; }
-  .stats span { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-  .scroll-hint { margin-top: 48px; font-size: 14px; color: var(--muted); }
+  .stats b { display: block; font-family: var(--serif); font-size: 34px; color: var(--ink); line-height: 1.15; }
+  .stats span { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+  .scroll-hint { margin-top: 48px; font-size: 15px; color: var(--muted); }
 
-  /* ---------- Timeline ---------- */
-  .timeline { position: relative; padding: 40px 0 20px; }
+  /* ---------- The round: a long fairway behind the trail ---------- */
+  .course { position: relative; overflow: hidden; padding: 150px 0 330px; background: var(--rough); }
+  svg.course-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  .course-bg .fairway { fill: url(#mow); }
+  .course-bg .hatch { fill: url(#hatch); }
+  .course-bg .edge { fill: none; stroke: #000; stroke-opacity: .07; stroke-width: 6; }
+  .course-bg .ripple { stroke-width: 2; }
+  .course-bg .marker { fill: var(--flag); }
+  .course-bg .pole { stroke-width: 3; }
+  .course-bg .flag-text { fill: #fff; font: 700 13px var(--sans); text-anchor: middle; }
+  .course-bg .next-text { fill: var(--accent); font: 700 12px var(--sans); text-anchor: middle; }
+  .course-bg .hole-no { fill: #fff; font: 700 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+  .course-bg .hole-sub { fill: #fff; opacity: .85; font: 600 13px var(--sans); font-variant-numeric: tabular-nums; }
+  .course-bg .yard { stroke: #fff; stroke-width: 2; opacity: .8; }
+  .course-bg .divot { fill: #000; opacity: .1; }
+  .course-bg .sprink { fill: #d9ddd6; stroke: #000; stroke-opacity: .15; }
+  .course-bg .disc-text { font: 700 11px var(--sans); text-anchor: middle; }
+  .course-bg .mat { fill: var(--fw-b); stroke: var(--tree); stroke-width: 1.5; }
+  .course-bg .roof-text { fill: #fff; font: 700 26px var(--serif); text-anchor: middle; opacity: .92; letter-spacing: .04em; }
+  .flower-a { fill: #f2c94c; } .flower-b { fill: #e86a92; } .flower-c { fill: #fff; }
+  .cloud-shadow { position: absolute; left: 0; width: 640px; height: 300px; border-radius: 50%; pointer-events: none; z-index: 0;
+                  background: radial-gradient(closest-side, rgba(0,0,0,.13), rgba(0,0,0,0)); animation: drift-x 70s linear infinite; }
+  .cloud-shadow.b { width: 480px; height: 220px; animation-duration: 95s; animation-delay: -50s; }
+  .cloud-shadow.c { width: 760px; height: 340px; animation-duration: 120s; animation-delay: -20s; }
+  @keyframes drift-x { from { transform: translateX(-800px); } to { transform: translateX(110vw); } }
+  .course > .wrap { position: relative; z-index: 1; }
+
+  .timeline { position: relative; padding: 0 0 20px; }
   svg.path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  svg.path path { fill: none; stroke-width: 3; stroke-linecap: round; }
-  .p-base { stroke: var(--line); }
-  .p-done { stroke: var(--accent); }
-  .p-future { stroke: var(--future); stroke-dasharray: 2 9; }
+  svg.path path { fill: none; stroke-linecap: round; }
+  .p-base { stroke: var(--cartpath); stroke-opacity: .35; stroke-width: 10; }
+  .p-done { stroke: var(--cartpath); stroke-width: 8; }
+  .p-future { stroke: #fff; stroke-opacity: .75; stroke-width: 3; stroke-dasharray: 2 10; }
+  .tip-hiker { position: absolute; left: 0; top: 0; width: 46px; height: 76px; pointer-events: none; z-index: 2; will-change: transform;
+               filter: drop-shadow(2px 3px 0 rgba(0,0,0,.18)); }
+  .tip-hiker svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
-  .chapter { position: relative; text-align: center; margin: 56px 0 28px; }
+  .chapter { position: relative; text-align: center; margin: 76px 0 46px; }
   .chapter:first-child { margin-top: 0; }
   .chapter-label {
-    display: inline-block; background: var(--bg); padding: 6px 16px; position: relative; z-index: 1;
-    font-family: var(--serif); font-size: 22px; font-weight: 600;
+    display: inline-block; background: var(--wood); color: var(--wood-ink); padding: 9px 22px 10px; position: relative; z-index: 1;
+    font-family: var(--serif); font-size: 21px; font-weight: 700; border-radius: 6px;
+    box-shadow: inset 0 -3px 0 var(--wood-dark), inset 0 0 0 2px color-mix(in srgb, var(--wood-ink) 18%, transparent), 0 4px 10px rgba(0,0,0,.2);
   }
-  .chapter-label small { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .chapter-label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 8px; height: 18px; margin-left: -4px;
+                          background: var(--wood-dark); border-radius: 0 0 2px 2px; }
+  .chapter-label small { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; font-weight: 700; }
 
-  .stop { display: grid; grid-template-columns: 1fr 160px 1fr; align-items: center; margin: 0 0 36px; position: relative; }
+  .stop { display: grid; grid-template-columns: 1fr 160px 1fr; align-items: center; margin: 0 0 44px; position: relative; scroll-margin-top: 40px; }
+  /* every stop is a golf ball; a coming-up stop is the hole still waiting */
   .stop .dot { grid-column: 2; grid-row: 1; width: 22px; height: 22px; border-radius: 50%; position: relative; z-index: 1;
-               background: var(--accent); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+               background: radial-gradient(circle at 35% 30%, #fff 0 45%, #dcdcd6 100%); box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+  .stop .dot::before { content: ""; position: absolute; inset: 4px; border-radius: 50%;
+                       background: radial-gradient(circle, rgba(0,0,0,.12) 1px, transparent 1.5px) 0 0 / 5px 5px; }
   .stop.left  .dot { justify-self: start; margin-left: 24px; }
   .stop.right .dot { justify-self: end;   margin-right: 24px; }
   .stop.left  .card { grid-column: 1; }
   .stop.right .card { grid-column: 3; }
   .stop .card { grid-row: 1; }
-  .stop.now  .dot { background: var(--bg); box-shadow: 0 0 0 2px var(--accent); animation: pulse 2.2s ease-out infinite; }
-  .stop.now  .dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
-  .stop.next .dot { background: var(--bg); box-shadow: 0 0 0 2px var(--future); }
-  .stop.paused .dot { background: var(--bg); box-shadow: 0 0 0 2px var(--accent); }
-  .stop.paused .dot::after { content: ""; position: absolute; inset: 3px; background:
-    linear-gradient(90deg, var(--accent) 0 35%, transparent 35% 65%, var(--accent) 65%); }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
-                     70%,100% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 14px transparent; } }
+  .stop.milestone .dot { box-shadow: 0 0 0 3px var(--gold), 0 2px 4px rgba(0,0,0,.35); }
+  .stop.next .dot { background: #17241a; box-shadow: 0 0 0 3px rgba(255,255,255,.75), inset 0 3px 4px rgba(0,0,0,.6); }
+  .stop.next .dot::before { display: none; }
+  .stop.paused .dot::after { content: ""; position: absolute; inset: 6px; background:
+    linear-gradient(90deg, var(--wood) 0 35%, transparent 35% 65%, var(--wood) 65%); }
 
+  /* the cards are scorecards */
   .card {
-    background: var(--paper); border-radius: 14px; padding: 22px 24px 20px; box-shadow: var(--shadow);
-    border: 1px solid var(--line);
+    background: var(--paper); border-radius: 12px; padding: 0 24px 20px; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 10px 26px rgba(0,0,0,.14);
+    border: 1px solid var(--line); overflow: hidden;
     opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease;
   }
   .stop.visible .card { opacity: 1; transform: none; }
-  .stop.next .card { background: transparent; border-style: dashed; box-shadow: none; }
-  .meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .03em; }
-  .badge { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
-  .badge.next { background: transparent; color: var(--future); border: 1px solid var(--line); }
-  .card h3 { font-family: var(--serif); font-size: 24px; line-height: 1.2; margin: 6px 0 6px; font-weight: 600; }
+  .scorebar { display: flex; flex-wrap: wrap; align-items: center; margin: 0 -24px 14px; background: var(--accent); color: var(--paper);
+              font: 700 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+  .scorebar span { padding: 7px 12px; border-right: 1px solid color-mix(in srgb, var(--paper) 25%, transparent); }
+  .scorebar span:first-child { padding-left: 24px; }
+  .scorebar .badge { margin-left: auto; border: 0; background: var(--flag); color: #fff; padding: 7px 14px; }
+  .stop.paused .scorebar { background: var(--wood); }
+  .stop.milestone .scorebar { background: var(--gold); }
+  .stop.next .card { background: color-mix(in srgb, var(--paper) 88%, transparent); border-style: dashed; box-shadow: none; }
+  .stop.next .scorebar { background: transparent; color: var(--future); border-bottom: 1px dashed var(--line); }
+  .stop.next .scorebar .badge { background: transparent; color: var(--future); }
+  .stop.current .card { box-shadow: 0 0 0 3px var(--flag), 0 10px 26px rgba(0,0,0,.18); }
+  .meta { font-size: 14px; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+  .card h3 { font-family: var(--serif); font-size: 23px; line-height: 1.25; margin: 4px 0 6px; font-weight: 700; }
   .card .what { margin: 0 0 14px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
-  .tags li { font-size: 12.5px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink); background: var(--bg); }
-  .story { border-left: 3px solid var(--accent-soft); padding-left: 14px; margin: 0; color: var(--muted); font-size: 15.5px; }
-  .story b { color: var(--ink); font-weight: 600; display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 2px; }
-  .links { margin: 14px 0 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+  .tags li { font-size: 13.5px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink); background: var(--accent-soft); }
+  .story { border-left: 3px solid var(--line); padding-left: 14px; margin: 0; color: var(--muted); font-size: 16.5px; }
+  .story b { color: var(--ink); font-weight: 700; display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 2px; }
+  .links { margin: 14px 0 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; font-weight: 700; }
   .links a { text-decoration: none; }
   .links a:hover { text-decoration: underline; }
 
-  /* ---------- Toolbox + footer ---------- */
-  section.toolbox { padding: 40px 0 24px; text-align: center; }
-  section.toolbox h2, section.cta h2 { font-family: var(--serif); font-size: 32px; margin: 0 0 8px; font-weight: 600; }
-  section.toolbox p, section.cta p { color: var(--muted); margin: 0 auto 24px; max-width: 56ch; }
-  .toolbox-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; text-align: left; }
-  .group { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-  .group h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  /* ---------- Scorecard ---------- */
+  section.scorecard-sec { padding: 72px 0 8px; }
+  .sc-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow); }
+  table.scorecard { border-collapse: collapse; width: 100%; min-width: 820px; font: 600 15px var(--sans); font-variant-numeric: tabular-nums; }
+  .scorecard th, .scorecard td { border: 1px solid var(--line); padding: 8px 6px; text-align: center; }
+  .scorecard tr > :first-child { border-left: 0; } .scorecard tr > :last-child { border-right: 0; }
+  .scorecard thead th { background: var(--accent); color: var(--paper); font-weight: 700; border-top: 0; }
+  .scorecard thead th:first-child { text-align: left; padding-left: 16px; }
+  .scorecard tbody th { text-align: left; background: var(--accent-soft); color: var(--accent); padding-left: 16px;
+                        text-transform: uppercase; font-size: 12px; letter-spacing: .1em; white-space: nowrap; }
+  .scorecard .total { background: var(--accent-soft); font-weight: 700; white-space: nowrap; padding: 8px 12px; }
+  .scorecard .fut { color: var(--future); font-weight: 400; }
+  .scorecard .ok { color: var(--accent); font-weight: 700; }
+  .scorecard .susp { color: var(--wood); }
+  .scorecard .cur span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--flag); color: var(--flag); }
+  .scorecard td a { color: inherit; text-decoration: none; display: block; }
+  .scorecard td a:hover { text-decoration: underline; }
+  .scorecard tbody tr:last-child td, .scorecard tbody tr:last-child th { border-bottom: 0; }
+  .sc-note { font-size: 13.5px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+
+  /* ---------- Golf bag ---------- */
+  section.toolbox { padding: 64px 0 24px; }
+  svg.bag { display: block; margin: 0 auto 18px; width: min(560px, 100%); height: auto; overflow: visible; }
+  .bag .body { fill: var(--bag); } .bag .cuff { fill: var(--bag-dark); } .bag .pocket { fill: var(--pocket); }
+  .bag .trim { fill: var(--gold); } .bag .opening { fill: #14171a; } .bag .foot { fill: #2a2b2d; }
+  .bag .shadeR { fill: #000; opacity: .16; } .bag .gshadow { fill: #000; opacity: .12; }
+  .bag .strap { fill: none; stroke: var(--wood); stroke-width: 9; stroke-linecap: round; }
+  .bag .stitch { fill: none; stroke: #fff; stroke-opacity: .35; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .bag .zip { fill: none; stroke: #1a1a1a; stroke-opacity: .45; stroke-width: 2; stroke-dasharray: 2 2; }
+  .bag .shaft { stroke: #b3b9c1; stroke-width: 3; stroke-linecap: round; }
+  .bag .wood { fill: #2b2f36; } .bag .crown { fill: none; stroke: #6b7380; stroke-width: 2; stroke-linecap: round; }
+  .bag .face { fill: none; stroke: #c5cad1; stroke-width: 2; stroke-linecap: round; } .bag .badge-c { fill: var(--gold); }
+  .bag .steel { fill: #cdd2d8; stroke: #8d939b; stroke-width: 1; } .bag .groove { stroke: #8d939b; stroke-width: .8; }
+  .bag .lead { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: .8; }
+  .bag .dotc { fill: var(--muted); }
+  .bag .club-name { fill: var(--ink); font: 700 15px var(--sans); }
+  .bag .club-group { fill: var(--muted); font: 600 12.5px var(--sans); }
+  .toolbox-groups { columns: 3 250px; column-gap: 16px; text-align: left; }
+  .group { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; border-top: 4px solid var(--accent);
+           break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 16px; }
+  .group h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+  .club-tag { display: inline-block; background: var(--accent); color: var(--paper); border-radius: 4px; padding: 1px 7px; margin-right: 6px; font-size: 11px; }
   .group .tags { margin: 0; }
   section.cta { text-align: center; padding: 48px 0 32px; }
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; margin: 4px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: var(--paper); text-decoration: none; font-weight: 700; margin: 4px; }
   .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
-  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 32px 0 56px; }
+  footer { text-align: center; color: var(--muted); font-size: 15px; padding: 32px 0 56px; }
 
-  /* Running skill counter */
+  /* Scorecard counter: hole, yards and skills so far */
   .counter { position: fixed; right: 20px; bottom: 20px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow);
-             border-radius: 99px; padding: 8px 16px; font-size: 14px; color: var(--muted); opacity: 0; transition: opacity .3s; z-index: 5; }
+             border-radius: 99px; padding: 8px 16px; font-size: 15px; color: var(--muted); opacity: 0; transition: opacity .3s; z-index: 5; }
   .counter.show { opacity: 1; }
-  .counter b { color: var(--accent); font-size: 16px; }
+  .counter b { color: var(--accent); font-size: 16px; font-variant-numeric: tabular-nums; }
 
-  /* ---------- Mobile: straight line on the left ---------- */
+  /* ---------- Mobile: straight path on the left ---------- */
   @media (max-width: 760px) {
-    body { font-size: 16px; }
-    header.hero { padding-top: 64px; padding-bottom: 24px; }
+    body { font-size: 17px; }
+    header.hero { padding-top: 56px; padding-bottom: 32px; }
+    .map-wrap { padding: 0 16px; margin-top: 28px; }
     .stats { gap: 24px; }
-    .stop { grid-template-columns: 36px 1fr; margin-bottom: 24px; }
+    .course { padding: 100px 0 300px; }
+    .stop { grid-template-columns: 36px 1fr; margin-bottom: 30px; }
     .stop .dot, .stop.left .dot, .stop.right .dot { grid-column: 1; justify-self: start; margin: 0; }
     .stop.left .card, .stop.right .card { grid-column: 2; }
-    .chapter { text-align: left; padding-left: 26px; margin: 40px 0 20px; }
-    .card { padding: 18px 18px 16px; }
+    .chapter { text-align: left; padding-left: 26px; margin: 52px 0 34px; }
+    .card { padding: 0 18px 16px; }
+    .scorebar { margin: 0 -18px 12px; }
+    .scorebar span:first-child { padding-left: 18px; }
     .card h3 { font-size: 21px; }
+    .tip-hiker { width: 30px; height: 50px; }
+    .counter { right: 12px; bottom: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .card { opacity: 1; transform: none; transition: none; }
-    .stop.now .dot { animation: none; }
+    .map *, .course-bg *, .cloud-shadow, #toni .toast { animation: none !important; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero wrap">
-  <div class="eyebrow">A learning journal</div>
-  <!-- EDIT: your own headline and intro -->
-  <h1>From my first commit to building AI agents</h1>
-  <p class="lede">
-    I made a couple of test commits back in March 2026, but everything really started on
-    September 8, 2026, when the Muse agent was released and I saw what autonomous agents can
-    actually do. This page is the path from there to building my own agents, told through the
-    small projects I built along the way with Claude Code as my pair programmer and tutor. Each
-    stop has what I built, what I learned and what was hard.
-  </p>
-  <aside class="background">
-    <div class="bg-label">My background</div>
-    <p><b>Senior Consultant at a major multi-entity financial institution</b>, with 5 years in the
-       financial technology industry. My expertise is settlements, all on Murex, and I know how
-       to build and deliver within a CI/CD framework:</p>
-    <ul class="tags">
-      <li>Murex</li><li>Settlements</li><li>SWIFT messaging</li><li>Back office</li><li>Trade confirmations</li><li>MarkitWire</li><li>CI/CD</li>
-    </ul>
-  </aside>
-  <ul class="stats" id="stats"></ul>
-  <div class="activity" id="activity" hidden></div>
-  <div class="scroll-hint">Scroll to follow the path ↓</div>
-</header>
+<!-- The golfer: Toni in his suit, tie and sunglasses, an iron in one hand and an Old Fashioned in the other. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="toni" viewBox="0 0 140 230">
+    <!-- legs and shoes -->
+    <path d="M58 162 L57 219 L66 219 L69.5 166 Z" fill="#191c26"/>
+    <path d="M70.5 166 L74 219 L83 219 L82 162 Z" fill="#191c26"/>
+    <ellipse cx="60" cy="221" rx="9" ry="4.5" fill="#0b0b0d"/>
+    <ellipse cx="80" cy="221" rx="9" ry="4.5" fill="#0b0b0d"/>
+    <!-- golf iron in the left hand -->
+    <line x1="52" y1="151" x2="36" y2="221" stroke="#aeb4bd" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M37.6 214 L35 223.5 L22.5 225.5 Q20 222 23.5 220 Z" fill="#c5cad1" stroke="#8d939b" stroke-width=".8"/>
+    <path d="M25 222.5 L34 221" stroke="#8d939b" stroke-width=".7"/>
+    <line x1="52.3" y1="150" x2="49.6" y2="163" stroke="#1b1b1b" stroke-width="3.8" stroke-linecap="round"/>
+    <!-- left arm, holding the iron -->
+    <path d="M55 102 Q46 126 47 157 L55 158 Q55 132 61 112 Z" fill="#20243a"/>
+    <path d="M47 156.5 L55 157" stroke="#f4f1ea" stroke-width="3"/>
+    <circle cx="51" cy="162" r="5" fill="#c68a63"/>
+    <!-- neck -->
+    <path d="M64 84 L76 84 L76 100 Q70 103 64 100 Z" fill="#b57651"/>
+    <!-- slim jacket -->
+    <path d="M54 100 Q70 95 86 100 Q90 130 89 166 Q70 171 51 166 Q50 130 54 100 Z" fill="#20243a"/>
+    <!-- shirt, collar and tie -->
+    <path d="M62 98 L70 124 L78 98 Z" fill="#f4f1ea"/>
+    <path d="M63 97 L68 105 L70 100 Z M77 97 L72 105 L70 100 Z" fill="#ffffff"/>
+    <path d="M67.5 100.5 L72.5 100.5 L71.5 106 L68.5 106 Z" fill="#8c9199"/>
+    <path d="M68.5 106 L71.5 106 L74 127 L70 132 L66 127 Z" fill="#a4a9b1"/>
+    <!-- lapels, pocket square, button -->
+    <path d="M61 98 L69 126 L63 120 L56 105 Z" fill="#151827"/>
+    <path d="M79 98 L71 126 L77 120 L84 105 Z" fill="#151827"/>
+    <path d="M77 129 L84 128 L83.5 131 L77.5 131.5 Z" fill="#151827"/>
+    <path d="M78.5 129 L81 125.5 L83 128.5 Z" fill="#ffffff"/>
+    <circle cx="70" cy="146" r="1.6" fill="#0b0d14"/>
+    <!-- right arm raising an Old Fashioned: whisky, a big ice cube, orange peel, a cherry -->
+    <g class="toast">
+      <path d="M85 102 Q103 98 110 86 L102 81 Q97 94 80 106 Z" fill="#20243a"/>
+      <path d="M101.5 83 L111 87.5" stroke="#f4f1ea" stroke-width="3"/>
+      <g transform="translate(9 6)">
+      <path d="M91 55 L111 55 L109.5 76 L92.5 76 Z" fill="#dcebf3" fill-opacity=".45" stroke="#c9d8e1" stroke-width="1.2"/>
+      <path d="M91.8 63 L110.2 63 L109.5 76 L92.5 76 Z" fill="#c4782a"/>
+      <rect x="95" y="59" width="9" height="9" rx="1.6" fill="#ffffff" fill-opacity=".75" transform="rotate(-8 99.5 63.5)"/>
+      <circle cx="105.5" cy="70" r="2.3" fill="#9b1b30"/>
+      <path d="M104 56 Q109 50 113 55" stroke="#f08a24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <rect x="92.5" y="74.5" width="17" height="2.8" rx="1" fill="#ffffff" fill-opacity=".6"/>
+      <path d="M93 57 L94 74" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4"/>
+      <circle cx="98" cy="75.5" r="5.5" fill="#c68a63"/>
+      </g>
+    </g>
+    <!-- ears -->
+    <ellipse cx="45" cy="56" rx="5" ry="8" fill="#c58761"/>
+    <ellipse cx="95" cy="56" rx="5" ry="8" fill="#c58761"/>
+    <!-- face: round and clean-shaven -->
+    <path d="M45 50 Q45 20 70 20 Q95 20 95 50 Q95 74 86 83 Q70 94 54 83 Q45 74 45 50 Z" fill="#d39a72"/>
+    <ellipse cx="53" cy="68" rx="5.5" ry="3.2" fill="#e8856a" opacity=".35"/>
+    <ellipse cx="87" cy="68" rx="5.5" ry="3.2" fill="#e8856a" opacity=".35"/>
+    <!-- short dark hair, swept up at the front -->
+    <path d="M43.5 50 Q40 30 48 20 Q53 9 65 8 Q75 3 87 9 Q98 15 97 29 Q99 39 96.5 50 Q95 37 92 31 Q86 25 76 26 Q66 24 58 27 Q50 29 47 36 Q45 42 43.5 50 Z" fill="#1a1716"/>
+    <path d="M51 23 Q60 6 84 9 Q72 11 65 19 Q59 16 51 23 Z" fill="#2d2826"/>
+    <path d="M60 14 Q70 9 80 11" stroke="#3a3330" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M44.5 40 L49 39 L48.5 50 L45 49 Z M95.5 40 L91 39 L91.5 50 L95 49 Z" fill="#1a1716"/>
+    <!-- eyebrows above the glasses -->
+    <path d="M50 42 Q57 38 65 41" stroke="#1a1716" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M75 41 Q83 38 90 42" stroke="#1a1716" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- black square sunglasses -->
+    <path d="M45 49 L95 49" stroke="#0c0c0c" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M47 50.5 L44.5 55 M93 50.5 L95.5 55" stroke="#0c0c0c" stroke-width="2.2"/>
+    <rect x="48" y="48" width="20" height="15" rx="4" fill="#161616" stroke="#0a0a0a" stroke-width="2.2"/>
+    <rect x="72" y="48" width="20" height="15" rx="4" fill="#161616" stroke="#0a0a0a" stroke-width="2.2"/>
+    <path d="M68 52 Q70 50.3 72 52" stroke="#0a0a0a" stroke-width="2.6" fill="none"/>
+    <path d="M51 51 L56 51 L52.5 58 Z M75 51 L80 51 L76.5 58 Z" fill="#fff" opacity=".2"/>
+    <circle cx="50" cy="50" r=".9" fill="#c9cdd3"/>
+    <circle cx="90" cy="50" r=".9" fill="#c9cdd3"/>
+    <!-- small nose and a big open smile -->
+    <path d="M70 60 Q68 66 69.5 68 Q71.5 68.8 72.5 67" stroke="#ad6d48" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <path d="M57 72.5 Q70 90 83 72.5 Q70 76.5 57 72.5 Z" fill="#7a3328"/>
+    <path d="M59 73.5 Q70 77 81 73.5 Q79.5 78.8 70 79.8 Q60.5 78.8 59 73.5 Z" fill="#ffffff"/>
+    <path d="M64 84 Q70 86.5 76 84" stroke="#e07a68" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M55.5 71 Q54.2 73.5 56 76 M84.5 71 Q85.8 73.5 84 76" stroke="#ad6d48" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
 
-<main class="wrap">
-  <div class="timeline" id="timeline">
-    <svg class="path" aria-hidden="true">
-      <path class="p-base" id="pBase"/>
-      <path class="p-done" id="pDone"/>
-      <path class="p-future" id="pFuture"/>
-    </svg>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A learning round</div>
+    <!-- EDIT: your own headline and intro -->
+    <h1>From my first commit to building AI agents</h1>
+    <p class="lede">
+      I made a couple of test commits back in March 2026, but everything really started on
+      September 8, 2026, when the Muse agent was released and I saw what autonomous agents can
+      actually do. That was my first tee shot. Every project and course since is a new hole on
+      the course, each one a bit longer, with Claude Code as my caddie and coach. Each hole has
+      what I built, what I learned and what was hard.
+    </p>
   </div>
 
+  <div class="map-wrap" id="mapWrap">
+    <div class="map-scroll" id="mapScroll">
+      <svg class="map" id="map" viewBox="0 0 1200 460" role="img" aria-label="A golf course seen from above: every project and course is a hole, from the driving range to the clubhouse"></svg>
+    </div>
+    <div class="map-tip" id="mapTip"></div>
+    <p class="here-caption" id="hereCaption"></p>
+    <p class="map-hint">Click a hole to play the shot. Click me to celebrate again.</p>
+  </div>
+
+  <div class="wrap">
+    <aside class="background">
+      <div class="bg-label">My background</div>
+      <p><b>Senior Consultant at a major multi-entity financial institution</b>, with 5 years in the
+         financial technology industry. My expertise is settlements, all on Murex, and I know how
+         to build and deliver within a CI/CD framework:</p>
+      <ul class="tags">
+        <li>Murex</li><li>Settlements</li><li>SWIFT messaging</li><li>Back office</li><li>Trade confirmations</li><li>MarkitWire</li><li>CI/CD</li>
+      </ul>
+    </aside>
+    <ul class="stats" id="stats"></ul>
+    <div class="activity" id="activity" hidden></div>
+    <div class="scroll-hint">Scroll to play the round ↓</div>
+  </div>
+</header>
+
+<section class="course" id="course">
+  <svg class="course-bg" id="courseBg" aria-hidden="true"></svg>
+  <div class="cloud-shadow" style="top: 8%"></div>
+  <div class="cloud-shadow b" style="top: 37%"></div>
+  <div class="cloud-shadow c" style="top: 68%"></div>
+  <div class="wrap">
+    <div class="timeline" id="timeline">
+      <svg class="path" aria-hidden="true">
+        <path class="p-base" id="pBase"/>
+        <path class="p-done" id="pDone"/>
+        <path class="p-future" id="pFuture"/>
+      </svg>
+      <div class="tip-hiker" id="tipHiker" aria-hidden="true"><svg viewBox="0 0 140 230"><use href="#toni"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="scorecard-sec">
+    <h2 class="sec">My scorecard</h2>
+    <p class="sec">Every hole of the round so far. Click a hole to jump to it.</p>
+    <div class="sc-scroll"><table class="scorecard" id="scorecard"></table></div>
+    <p class="sc-note">✓ played · ⏸ suspended · ◯ the hole I'm on now</p>
+  </section>
+
   <section class="toolbox">
-    <h2>My toolbox so far</h2>
-    <p>Every skill from the path above, grouped by area.</p>
+    <h2 class="sec">My golf bag so far</h2>
+    <p class="sec">Every skill picked up on the course above, one club for each area.</p>
+    <svg class="bag" id="bag" viewBox="0 0 560 400" role="img" aria-label="A golf bag with one club for each skill area"></svg>
     <div class="toolbox-groups" id="toolbox"></div>
   </section>
 
   <section class="cta">
-    <h2>Try the courses yourself</h2>
-    <p>I wrote five hands-on LangGraph courses while learning. They are free to download, and
+    <h2 class="sec">Try the courses yourself</h2>
+    <p class="sec">I wrote <span id="courseCount">nine</span> hands-on LangGraph courses while learning. They are free to download, and
        Course 1 needs no API key.</p>
     <a class="btn" href="https://github.com/toniphone-source/LangGraph_CustomCourse/archive/refs/heads/main.zip">Download all courses (.zip)</a>
     <a class="btn ghost" href="https://github.com/toniphone-source/LangGraph_CustomCourse">View on GitHub</a>
@@ -217,53 +562,610 @@
   Built by Toni · Last updated <span id="updated">November 2026</span> · <a href="https://github.com/toniphone-source">github.com/toniphone-source</a>
 </footer>
 
-<div class="counter" id="counter" aria-live="polite"><b id="countNum">0</b> skills collected</div>
+<div class="counter" id="counter" aria-live="polite">Hole <b id="holeNum">-</b> · <b id="yardNum">0</b> yds · <b id="countNum">0</b> skills</div>
 
 <script>
 /* The story lives in journey.json. Edit it there (by hand, or the journey agent does it
    after each push to the LangGraph repo). This script only draws it.
    To preview locally: run  python -m http.server  in this folder, open http://localhost:8000 */
 const tl = document.getElementById("timeline");
+const NS = "http://www.w3.org/2000/svg";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const parseDay = iso => { const [y, m, d] = iso.split("-").map(Number); return { y, m, d }; };
 const fmtMonth = iso => { const { y, m } = parseDay(iso); return `${MONTHS[m - 1]} ${y}`; };
 const fmtDay = iso => { const { y, m, d } = parseDay(iso); return `${MONTHS[m - 1]} ${d}, ${y}`; };
 const safeHref = h => /^https:\/\//.test(h) ? h : "#";
+const fmtN = m => m.toLocaleString("en-US");
+const shortName = t => { const m = /^Course (\d+)/.exec(t); return m ? `Course ${m[1]}` : t.split(":")[0]; };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
 
 fetch("journey.json", { cache: "no-cache" })
   .then(r => r.json())
   .then(render)
-  .catch(() => {
+  .catch(err => {
+    console.error(err);
     const p = document.createElement("p");
     p.className = "load-error";
     p.innerHTML = "Could not load <code>journey.json</code>. To preview this page on your PC, run <code>python -m http.server</code> in its folder and open http://localhost:8000.";
     tl.appendChild(p);
   });
 
+/* ---------- The round: which stop is which part of the course ----------
+   first stop = the driving range, a milestone = the first tee (the spark),
+   last stop = the clubhouse (the last hole, where the round ends with an Old Fashioned),
+   everything else = a numbered hole that gets a bit longer each time */
+function scorecard(stops) {
+  const info = {};
+  let hole = 0, total = 0;
+  stops.forEach((s, i) => {
+    const kind = i === 0 ? "range" : s.milestone ? "tee" : i === stops.length - 1 ? "club" : "hole";
+    const r = { kind };
+    if (kind === "hole") {
+      r.hole = ++hole;
+      r.yards = Math.round((150 + (hole - 1) * 36) / 5) * 5;
+      r.par = r.yards < 250 ? 3 : r.yards < 470 ? 4 : 5;
+      if (s.status !== "next") total += r.yards;
+    }
+    if (kind === "club") r.hole = ++hole;
+    r.played = total;
+    info[s.id] = r;
+  });
+  return info;
+}
+const holeLabel = r => r.kind === "range" ? ["Driving range", "Practice"]
+  : r.kind === "tee" ? ["First tee", "The spark"]
+  : r.kind === "club" ? [`Hole ${r.hole}`, "The clubhouse"]
+  : [`Hole ${r.hole}`, `Par ${r.par} · ${fmtN(r.yards)} yds`];
+const stopShort = (s, r) => {
+  if (r.kind === "club") return "Club";
+  const c = /^Course (\d+)/.exec(s.title);
+  return c ? `C${c[1]}` : s.title.split(/[ :]/)[0];
+};
+
+/* ---------- small drawing helpers shared by the map and the course behind the trail ---------- */
+const treeSvg = (x, y, r, b) =>
+  `<circle class="shade" cx="${x + r * .3}" cy="${y + r * .4}" r="${r}"/><circle class="${b ? "tree-b" : "tree"}" cx="${x}" cy="${y}" r="${r}"/><circle class="tree-hi" cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .45}"/>`;
+const bunkerSvg = (x, y, rx, ry, rot) =>
+  `<path class="sand" transform="rotate(${rot} ${x} ${y})" d="M ${x - rx} ${y} C ${x - rx} ${y - ry * 1.2}, ${x - rx * .2} ${y - ry}, ${x + rx * .2} ${y - ry * .9} C ${x + rx} ${y - ry * 1.1}, ${x + rx * 1.1} ${y + ry * .2}, ${x + rx * .6} ${y + ry * .8} C ${x + rx * .1} ${y + ry * 1.2}, ${x - rx * .7} ${y + ry}, ${x - rx} ${y} Z"/>`;
+const pondSvg = (x, y, rx, ry, rot) =>
+  `<g transform="rotate(${rot} ${x} ${y})"><path class="water" d="M ${x - rx} ${y} C ${x - rx} ${y - ry * 1.1}, ${x + rx * .1} ${y - ry * 1.2}, ${x + rx * .5} ${y - ry * .8} C ${x + rx * 1.1} ${y - ry * .4}, ${x + rx} ${y + ry}, ${x + rx * .2} ${y + ry} C ${x - rx * .5} ${y + ry * 1.1}, ${x - rx} ${y + ry * .6}, ${x - rx} ${y} Z"/>
+   <path class="ripple" d="M ${x - rx * .45} ${y - ry * .2} q ${rx * .15} ${-ry * .2} ${rx * .3} 0 M ${x + rx * .05} ${y + ry * .3} q ${rx * .15} ${-ry * .2} ${rx * .3} 0"/></g>`;
+const umbrellaSvg = (x, y, r) => {
+  let o = `<circle class="shade" cx="${x + 3}" cy="${y + 4}" r="${r}"/>`;
+  for (let k = 0; k < 8; k++) {
+    const a0 = k * Math.PI / 4, a1 = a0 + Math.PI / 4;
+    o += `<path class="${k % 2 ? "umb-b" : "umb-a"}" d="M ${x} ${y} L ${x + r * Math.cos(a0)} ${y + r * Math.sin(a0)} A ${r} ${r} 0 0 1 ${x + r * Math.cos(a1)} ${y + r * Math.sin(a1)} Z"/>`;
+  }
+  return o;
+};
+const flowersSvg = (x0, y0, w, rnd) => {
+  let o = "";
+  for (let k = 0; k < w / 5; k++) o += `<circle class="flower-${"abc"[k % 3]}" cx="${x0 + rnd() * w}" cy="${y0 + rnd() * 10}" r="${1.6 + rnd() * 1.4}"/>`;
+  return o;
+};
+const cartSvg = () => `<g transform="translate(0 15)"><rect x="-14" y="-8" width="28" height="16" rx="4" fill="#f7f7f2" stroke="#9aa09a" stroke-width="1"/>
+  <rect x="-6" y="-9" width="16" height="18" rx="3" fill="#e3e6e0" stroke="#9aa09a" stroke-width="1"/>
+  <rect x="-13" y="-11" width="7" height="3" rx="1" fill="#222"/><rect x="6" y="-11" width="7" height="3" rx="1" fill="#222"/>
+  <rect x="-13" y="8" width="7" height="3" rx="1" fill="#222"/><rect x="6" y="8" width="7" height="3" rx="1" fill="#222"/>
+  <rect x="-13" y="-5" width="5" height="10" rx="1" fill="var(--accent)"/></g>`;
+function mk(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+/* ---------- The course map: the whole round seen from above ---------- */
+function drawMap(stops, info) {
+  const W = 1200, H = 460;
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const holes = stops.map((s, i) => ({ s, i, r: info[s.id] })).filter(h => h.r.kind === "hole");
+  const clubStop = stops[stops.length - 1];
+  const m = holes.length, xa = 262, xb = 980;
+  const teeSpot = { x: 196, y: 372 };
+  // greens zig-zag between the top and the bottom of the map; each tee sits next to the green before it
+  holes.forEach((h, k) => {
+    h.g = { x: xa + k * (xb - xa) / Math.max(1, m - 1) + ((k * 53) % 21 - 10), y: (k % 2 ? 345 : 108) + ((k * 37) % 31 - 15) };
+    const prev = k ? holes[k - 1].g : teeSpot;
+    h.t = k ? { x: prev.x + 16, y: prev.y + (prev.y < 230 ? 46 : -46) } : { x: teeSpot.x + 20, y: teeSpot.y - 18 };
+    h.w = 25 + (k * 7) % 10;
+    h.bend = (k % 2 ? 1 : -1) * (10 + (k * 11) % 18);
+  });
+  const club = { s: clubStop, r: info[clubStop.id], g: { x: 1104, y: 286 } };
+  const lastDone = holes.map(h => h.s.status !== "next").lastIndexOf(true);
+  const creekY = x => 236 + 12 * Math.sin(x / 65);
+  const out = [];
+  out.push(`<defs>
+    <pattern id="mowMap" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="20" height="40" fill="var(--rough)"/><rect x="20" width="20" height="40" fill="var(--rough-2)"/></pattern>
+    <pattern id="mowRange" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="9" fill="var(--range)"/><rect y="9" width="18" height="9" fill="var(--fw-b)"/></pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+    <rect width="${W}" height="${H}" fill="url(#mowMap)"/>`);
+
+  // Driving range (the first stop): mats, target greens and balls flying off the mats
+  const rs = stops[0];
+  let rangeBalls = Array.from({ length: 34 }, () => `<circle class="ball" cx="${36 + rnd() * 102}" cy="${150 + rnd() * 180}" r="1.8"/>`).join("");
+  if (!reduce) {
+    [[45, 87, 128, 0], [89, 80, 222, .7], [133, 92, 150, 1.4], [67, 70, 190, 2.1]].forEach(([x0, x1, y1, d]) => {
+      rangeBalls += `<circle class="ball" r="2" cx="0" cy="0" opacity="0">
+        <animateMotion path="M ${x0} 344 L ${x1} ${y1}" dur="1.6s" begin="${d}s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="2;4.2;2" dur="1.6s" begin="${d}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.6s" begin="${d}s" repeatCount="indefinite"/></circle>`;
+    });
+  }
+  out.push(`<a href="#${esc(rs.id)}" data-id="${esc(rs.id)}" data-x="87" data-y="128" data-tip="Driving range|${esc(rs.title)}">
+    <rect x="26" y="62" width="122" height="300" rx="14" fill="url(#mowRange)"/>
+    <circle class="fringe" cx="87" cy="128" r="19"/><circle class="green" cx="87" cy="128" r="15"/>
+    <circle class="fringe" cx="80" cy="222" r="15"/><circle class="green" cx="80" cy="222" r="11"/>
+    <line class="pole" x1="87" y1="128" x2="87" y2="104"/><path class="flag" d="M 87 104 L 103 108 L 87 113 Z"/>
+    <line class="pole" x1="80" y1="222" x2="80" y2="202"/><path class="flag" d="M 80 202 L 94 206 L 80 210 Z"/>
+    ${rangeBalls}
+    ${[0, 1, 2, 3, 4].map(j => `<rect x="${34 + j * 22}" y="340" width="16" height="10" rx="2" fill="var(--fw-b)" stroke="var(--tree)" stroke-width="1"/>`).join("")}
+    <text class="label" x="87" y="388">Driving range</text></a>`);
+
+  // Fairways (each one a bit different), with the tee box at the start
+  const fairway = h => {
+    const { t, g } = h, mx = (t.x + g.x) / 2, my = (t.y + g.y) / 2, dx = g.x - t.x, dy = g.y - t.y, len = Math.hypot(dx, dy);
+    const c = { x: mx - dy / len * h.bend, y: my + dx / len * h.bend };
+    h.mid = { x: (t.x + 2 * c.x + g.x) / 4, y: (t.y + 2 * c.y + g.y) / 4 };
+    return `M ${t.x} ${t.y} Q ${c.x} ${c.y} ${g.x} ${g.y}`;
+  };
+  holes.forEach(h => {
+    const d = fairway(h), fut = h.s.status === "next" ? ` class="future"` : "";
+    out.push(`<g${fut}><path class="fw" d="${d}" stroke-width="${h.w}"/><path class="fw-stripe" d="${d}" stroke-width="${h.w - 4}" opacity=".55"/>
+      <rect class="tee" x="${h.t.x - 11}" y="${h.t.y - 6}" width="22" height="12" rx="3"/></g>`);
+  });
+
+  // A creek winding across the course
+  let creek = "";
+  for (let x = 150; x <= 1040; x += 10) creek += `${x === 150 ? "M" : "L"} ${x} ${creekY(x).toFixed(1)} `;
+  out.push(`<path class="creek-edge" d="${creek}" stroke-width="17"/><path class="creek" d="${creek}" stroke-width="12"/><path class="creek-hi" d="${creek}"/>`);
+
+  // Ponds on some holes, bunkers by every green, a lake with a fountain near the clubhouse
+  holes.forEach((h, k) => {
+    const { g } = h, up = g.y < 230 ? 1 : -1;
+    const fut = h.s.status === "next" ? ` class="future"` : "";
+    let o = `<g${fut}>`;
+    if (k % 3 === 1) o += pondSvg(h.mid.x + 18 * up, h.mid.y - 40 * up, 19, 11, up * 30);
+    o += bunkerSvg(g.x + 25, g.y + up * 12, 9, 6, 20);
+    if (k % 2 === 0) o += bunkerSvg(g.x - 24, g.y + up * 16, 8, 5, -25);
+    if (k % 4 === 3) o += bunkerSvg(h.mid.x - 22, h.mid.y + 30 * up, 12, 6, 40);
+    out.push(o + "</g>");
+  });
+  out.push(pondSvg(1020, 414, 48, 22, -6));
+  if (!reduce) out.push([0, .8, 1.6].map(d => `<circle class="spray" cx="1018" cy="412" r="2">
+      <animate attributeName="r" values="2;16" dur="2.4s" begin="${d}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0" dur="2.4s" begin="${d}s" repeatCount="indefinite"/></circle>`).join(""));
+  out.push(`<circle cx="1018" cy="412" r="3" fill="#e6f4fb"/>`);
+
+  // Trees in the rough, kept off the fairways, greens, creek, range and clubhouse
+  const segs = holes.map(h => [h.t, h.mid, h.g]);
+  const near = (x, y) => {
+    if (x < 165 && y > 45 && y < 405) return true;                     // range
+    if (Math.hypot(x - teeSpot.x, y - teeSpot.y) < 40) return true;
+    if (x > 1040 && y > 120 && y < 360) return true;                  // clubhouse
+    if (x > 960 && y > 380) return true;                              // lake
+    if (x > 140 && x < 1050 && Math.abs(y - creekY(x)) < 15) return true;
+    for (const [a, mm, b] of segs) {
+      for (const [p, q] of [[a, mm], [mm, b]]) {
+        const vx = q.x - p.x, vy = q.y - p.y, l2 = vx * vx + vy * vy || 1;
+        const u = Math.max(0, Math.min(1, ((x - p.x) * vx + (y - p.y) * vy) / l2));
+        if (Math.hypot(x - p.x - u * vx, y - p.y - u * vy) < 32) return true;
+      }
+      if (Math.hypot(x - b.x, y - b.y) < 44) return true;
+    }
+    return false;
+  };
+  let placed = 0;
+  for (let tries = 0; tries < 900 && placed < 120; tries++) {
+    const x = 8 + rnd() * (W - 16), y = 8 + rnd() * (H - 16);
+    if (near(x, y)) continue;
+    out.push(treeSvg(x, y, 5 + rnd() * 7, rnd() < .35)); placed++;
+  }
+
+  // The walking path: from the first tee to every green in order, then on to the clubhouse
+  const pts = [teeSpot, ...holes.map(h => h.g), club.g];
+  const seg = (a, b) => { const my = (a.y + b.y) / 2; return ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`; };
+  let done = `M ${teeSpot.x} ${teeSpot.y}`;
+  for (let k = 1; k <= lastDone + 1; k++) done += seg(pts[k - 1], pts[k]);
+  let next = `M ${pts[lastDone + 1].x} ${pts[lastDone + 1].y}`;
+  for (let k = lastDone + 2; k < pts.length; k++) next += seg(pts[k - 1], pts[k]);
+  out.push(`<path class="path-next" d="${next}"/><path class="path-done" d="${done}"/>`);
+  // little wooden bridges where the path crosses the creek
+  for (let k = 1; k < pts.length; k++) {
+    const a = pts[k - 1], b = pts[k], mx = (a.x + b.x) / 2;
+    if (mx < 150 || mx > 1040 || (a.y - 236) * (b.y - 236) > 0) continue;
+    const ang = Math.atan2(.75 * (b.y - a.y), 1.5 * (b.x - a.x)) * 180 / Math.PI, y = creekY(mx);
+    out.push(`<g transform="translate(${mx} ${y}) rotate(${ang})"><rect class="bridge" x="-15" y="-8" width="30" height="16" rx="2"/>
+      <path class="plank" d="M -9 -8 V 8 M -3 -8 V 8 M 3 -8 V 8 M 9 -8 V 8"/><path class="rail" d="M -15 -8 H 15 M -15 8 H 15"/></g>`);
+  }
+
+  // A sprinkler watering one of the fairways
+  const sp = holes[Math.min(2, m - 1)];
+  if (sp && !reduce) {
+    const { x, y } = sp.mid;
+    out.push(`<g class="sprinkler" style="transform-origin:${x}px ${y}px">${[10, 16, 22, 28].map(r =>
+      `<path class="spray" d="M ${x + r} ${y} A ${r} ${r} 0 0 1 ${x + r * Math.cos(.6)} ${y + r * Math.sin(.6)}"/>`).join("")}</g>
+      <circle cx="${x}" cy="${y}" r="2" fill="#d9ddd6"/>`);
+  }
+
+  // Greens and flags; the flags pop up one after another when the page opens
+  const green = (h, k) => {
+    const { g, s, r } = h, fut = s.status === "next";
+    let o = `<a href="#${esc(s.id)}" data-id="${esc(s.id)}" data-x="${g.x}" data-y="${g.y}" data-tip="Hole ${r.hole} · Par ${r.par}|${esc(s.title)}${fut ? " (coming up)" : s.status === "paused" ? " (suspended)" : ""}">
+      <g${fut ? ` class="future"` : ""}><circle class="fringe" cx="${g.x}" cy="${g.y}" r="21"/><circle class="green" cx="${g.x}" cy="${g.y}" r="17"/></g>
+      <circle class="cup" cx="${g.x}" cy="${g.y}" r="2.2"/>
+      <g class="pop" style="animation-delay:${.3 + k * .22}s"><line class="pole" x1="${g.x}" y1="${g.y}" x2="${g.x}" y2="${g.y - 30}"/>`;
+    o += fut ? `<path class="next-flag" d="M ${g.x} ${g.y - 30} L ${g.x + 24} ${g.y - 24} L ${g.x} ${g.y - 17} Z"/>
+               <text class="next-text" x="${g.x + 9}" y="${g.y - 20}">${r.hole}</text>`
+             : `<path class="flag" d="M ${g.x} ${g.y - 30} L ${g.x + 26} ${g.y - 24} L ${g.x} ${g.y - 16} Z"/>
+               <text class="flag-text" x="${g.x + 9}" y="${g.y - 20}">${r.hole}</text>`;
+    o += `</g>`;
+    if (s.status === "paused") {
+      o += `<g><ellipse class="cloud" cx="${g.x - 6}" cy="${g.y - 52}" rx="20" ry="9"/><ellipse class="cloud" cx="${g.x + 10}" cy="${g.y - 56}" rx="14" ry="9"/>
+            <line class="drop" x1="${g.x - 12}" y1="${g.y - 42}" x2="${g.x - 14}" y2="${g.y - 36}"/><line class="drop" x1="${g.x - 2}" y1="${g.y - 42}" x2="${g.x - 4}" y2="${g.y - 36}"/><line class="drop" x1="${g.x + 8}" y1="${g.y - 42}" x2="${g.x + 6}" y2="${g.y - 36}"/></g>
+            <rect class="sign" x="${g.x - 36}" y="${g.y + 26}" width="72" height="16" rx="3"/><text class="sign-text" x="${g.x}" y="${g.y + 37.5}">SUSPENDED</text>`;
+    }
+    return o + `</a>`;
+  };
+  holes.forEach((h, k) => out.push(green(h, k)));
+
+  // The clubhouse: the last hole, where the round ends with an Old Fashioned on the terrace
+  out.push(`<a href="#${esc(clubStop.id)}" data-id="${esc(clubStop.id)}" data-x="${club.g.x}" data-y="${club.g.y}" data-tip="Hole ${club.r.hole} · The clubhouse|${esc(clubStop.title)}">
+    <rect class="shade" x="1054" y="160" width="124" height="86" rx="4" transform="translate(4 5)"/>
+    <rect class="roof" x="1054" y="160" width="124" height="86" rx="4"/>
+    <path class="ridge" d="M 1054 160 L 1096 203 L 1136 203 L 1178 160 M 1054 246 L 1096 203 M 1136 203 L 1178 246"/>
+    <rect class="stone" x="1050" y="250" width="132" height="66" rx="6"/>
+    ${umbrellaSvg(1076, 272, 11)}${umbrellaSvg(1112, 296, 11)}${umbrellaSvg(1150, 272, 11)}
+    <circle cx="1130" cy="262" r="5" fill="#fff" stroke="#bbb"/><circle cx="1130" cy="262" r="2.2" fill="#c4782a"/>
+    ${flowersSvg(1052, 318, 128, rnd)}
+    <line class="pole" x1="1046" y1="168" x2="1046" y2="136"/><g class="pop" style="animation-delay:${.3 + m * .22}s"><path class="flag" d="M 1046 136 L 1066 141 L 1046 146 Z"/></g>
+    <text class="label" x="1116" y="350">Hole ${club.r.hole} · Clubhouse</text></a>`);
+
+  // The first tee with a ball and a spark
+  const ts = stops.find(s => info[s.id].kind === "tee");
+  if (ts) out.push(`<a href="#${esc(ts.id)}" data-id="${esc(ts.id)}" data-x="${teeSpot.x}" data-y="${teeSpot.y}" data-tip="First tee · the spark|${esc(ts.title)}">
+    <rect class="tee" x="${teeSpot.x - 22}" y="${teeSpot.y - 11}" width="44" height="22" rx="4"/>
+    <circle cx="${teeSpot.x - 14}" cy="${teeSpot.y}" r="3" fill="var(--flag)"/><circle cx="${teeSpot.x + 14}" cy="${teeSpot.y}" r="3" fill="var(--flag)"/>
+    <circle class="ball" cx="${teeSpot.x}" cy="${teeSpot.y}" r="4"/>
+    <path class="sparkle" d="M ${teeSpot.x + 9} ${teeSpot.y - 16} l 2 5 l 5 2 l -5 2 l -2 5 l -2 -5 l -5 -2 l 5 -2 Z" fill="#ffd166"/>
+    <path class="sparkle" d="M ${teeSpot.x - 10} ${teeSpot.y - 12} l 1.4 3.4 l 3.4 1.4 l -3.4 1.4 l -1.4 3.4 l -1.4 -3.4 l -3.4 -1.4 l 3.4 -1.4 Z" fill="#fff3c4"/>
+    <text class="label" x="${teeSpot.x}" y="${teeSpot.y + 32}">The spark</text></a>`);
+
+  // Birds and cloud shadows drifting over the course
+  out.push(`<path class="bird" d="M 0 60 q 6 -6 12 0 q 6 -6 12 0 M 30 74 q 5 -5 10 0 q 5 -5 10 0"/>
+    <path class="bird b" d="M 0 150 q 6 -6 12 0 q 6 -6 12 0"/>
+    <g filter="url(#soft)"><ellipse class="cshadow" cx="0" cy="120" rx="170" ry="60"/><ellipse class="cshadow b" cx="0" cy="340" rx="130" ry="50"/><ellipse class="cshadow c" cx="0" cy="230" rx="210" ry="70"/></g>`);
+
+  // The golf cart drives the round so far and parks by the current green; then Toni pops up
+  let current = null;
+  if (lastDone >= 0) {
+    const h = holes[lastDone]; current = h;
+    out.push(reduce ? `<g transform="translate(${h.g.x + 26} ${h.g.y + (h.g.y < 230 ? 30 : -46)})">${cartSvg()}</g>`
+      : `<g>${cartSvg()}<animateMotion dur="3s" fill="freeze" rotate="auto" path="${done}" keySplines=".4 0 .2 1" keyTimes="0;1" calcMode="spline"/></g>`);
+    out.push(`<circle class="ball" id="cupBall" cx="${h.g.x + 7}" cy="${h.g.y + 6}" r="2.6"/>
+      <g class="golfer-in"><g class="golfer golfer-hit" id="golferHit"><title>Click to celebrate</title><use href="#toni" x="${h.g.x - 66}" y="${h.g.y - 100}" width="64" height="105"/></g></g>
+      <g class="here-in"><g transform="translate(${h.g.x + 70} ${h.g.y - 64})"><rect class="here" x="-46" y="-14" width="92" height="22" rx="11"/>
+      <text class="here-text" x="0" y="2">You are here</text></g></g>`);
+  } else if (stops.some(s => s.status !== "next")) {
+    current = { s: stops[0], r: info[stops[0].id] };
+  }
+  const svg = document.getElementById("map");
+  svg.innerHTML = out.join("");
+
+  // On narrow screens the map scrolls sideways: start with Toni in view
+  const sc = document.getElementById("mapScroll");
+  if (current && current.g && sc.scrollWidth > sc.clientWidth) {
+    sc.scrollLeft = current.g.x / W * sc.scrollWidth - sc.clientWidth / 2;
+  }
+
+  /* --- interactions: tooltips, ball flight on click, the celebration --- */
+  const wrap = document.getElementById("mapWrap"), tip = document.getElementById("mapTip");
+  svg.addEventListener("mousemove", e => {
+    const a = e.target.closest("a[data-tip]");
+    if (!a) { tip.classList.remove("show"); return; }
+    const [t1, t2] = a.dataset.tip.split("|");
+    tip.innerHTML = `<b>${esc(t1)}</b>${esc(t2)}`;
+    const r = wrap.getBoundingClientRect();
+    tip.style.left = `${e.clientX - r.left}px`; tip.style.top = `${e.clientY - r.top}px`;
+    tip.classList.add("show");
+  });
+  svg.addEventListener("mouseleave", () => tip.classList.remove("show"));
+
+  const from = current && current.g ? current.g : teeSpot;
+  let flying = false;
+  function flyBall(a, b, peak, onLand) {
+    const sh = mk("ellipse", { class: "fly-shadow", rx: 4, ry: 2, cx: a.x, cy: a.y }, svg);
+    const ball = mk("circle", { class: "ball", r: 3, cx: a.x, cy: a.y }, svg);
+    const t0 = performance.now(), dur = 650 + Math.min(500, Math.hypot(b.x - a.x, b.y - a.y));
+    (function step(t) {
+      const u = Math.min(1, (t - t0) / dur), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      const x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, h = Math.sin(Math.PI * e) * peak;
+      ball.setAttribute("cx", x); ball.setAttribute("cy", y - h); ball.setAttribute("r", 3 + h / 28);
+      sh.setAttribute("cx", x); sh.setAttribute("cy", y); sh.setAttribute("rx", Math.max(1.5, 4 - h / 60));
+      if (u < 1) requestAnimationFrame(step);
+      else { sh.remove(); onLand(ball); }
+    })(t0);
+  }
+  svg.addEventListener("click", e => {
+    const a = e.target.closest("a[data-id]");
+    if (!a || reduce) return;
+    e.preventDefault();
+    if (flying) return;
+    flying = true; tip.classList.remove("show");
+    const to = { x: +a.dataset.x, y: +a.dataset.y }, id = a.dataset.id;
+    flyBall(from, to, 40 + Math.min(110, Math.hypot(to.x - from.x, to.y - from.y) * .3), ball => {
+      setTimeout(() => { ball.remove(); flying = false; }, 900);
+      const card = document.getElementById(id);
+      if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); history.replaceState(null, "", "#" + id); }
+    });
+  });
+
+  function confetti(g) {
+    const layer = mk("g", {}, svg);
+    const colors = ["#cc3a2c", "#e0b44e", "#ffffff", "#1f5a3a", "#6cb4d8", "#f08a24"];
+    const bits = Array.from({ length: 60 }, (_, k) => ({
+      el: mk("rect", { width: 4, height: 7, fill: colors[k % colors.length] }, layer),
+      x: g.x, y: g.y - 6, vx: (Math.random() - .5) * 7, vy: -3 - Math.random() * 6, r: Math.random() * 360, vr: (Math.random() - .5) * 30 }));
+    const msg = mk("text", { class: "label", x: g.x, y: g.y - 40 }, layer);
+    msg.textContent = `Hole ${current.r.hole} done!`;
+    const t0 = performance.now();
+    (function step(t) {
+      const u = (t - t0) / 1800;
+      for (const b of bits) {
+        b.vy += .22; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        b.el.setAttribute("transform", `translate(${b.x} ${b.y}) rotate(${b.r})`);
+      }
+      layer.setAttribute("opacity", u < .7 ? 1 : Math.max(0, (1 - u) / .3));
+      msg.setAttribute("y", g.y - 40 - u * 30);
+      if (u < 1) requestAnimationFrame(step); else layer.remove();
+    })(t0);
+  }
+  function celebrate() {
+    if (!current || !current.g || reduce) return;
+    const g = current.g, cupBall = document.getElementById("cupBall");
+    if (cupBall) cupBall.style.visibility = "hidden";
+    flyBall({ x: g.x + 70, y: g.y + 30 }, { x: g.x, y: g.y }, 60, ball => {
+      ball.setAttribute("r", 1.5);
+      setTimeout(() => { ball.remove(); if (cupBall) cupBall.style.visibility = ""; }, 300);
+      confetti(g);
+    });
+  }
+  const hit = document.getElementById("golferHit");
+  if (hit) hit.addEventListener("click", e => { e.stopPropagation(); celebrate(); });
+  // First visit after finishing something new: celebrate once, after the cart has arrived
+  if (current && current.g && store.get("toni-golf-celebrated") !== current.s.id) {
+    setTimeout(celebrate, 3700);
+    store.set("toni-golf-celebrated", current.s.id);
+  }
+
+  return { current, next: holes[lastDone + 1] || club };
+}
+
+/* ---------- The course behind the trail: a long fairway with greens, creeks, bunkers and the clubhouse ---------- */
+function drawCourse(band, marks) {
+  const svg = document.getElementById("courseBg");
+  const W = band.clientWidth, H = band.clientHeight;
+  if (!W || !H) return;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let seed = 5;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const F = W > 1100 ? 1010 : W - 28, L = (W - F) / 2, wide = W > 900;
+  const wob = y => 16 * Math.sin(y / 150) + 8 * Math.sin(y / 57);
+  const out = [`<defs><pattern id="mow" width="40" height="160" patternUnits="userSpaceOnUse">
+      <rect width="40" height="80" fill="var(--fw-a)"/><rect y="80" width="40" height="80" fill="var(--fw-b)"/></pattern>
+    <pattern id="hatch" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="60" height="120" fill="#fff" fill-opacity=".045"/></pattern></defs>`];
+  // The fairway: mowed stripes crossed with a diagonal pattern, soft wavy edges
+  const left = [], right = [];
+  for (let y = 0; y <= H + 40; y += 40) { left.push(`${L + wob(y)} ${y}`); right.unshift(`${W - L - wob(y + 200)} ${y}`); }
+  const fwPath = `M ${left.join(" L ")} L ${right.join(" L ")} Z`;
+  out.push(`<path class="fairway" d="${fwPath}"/><path class="hatch" d="${fwPath}"/>`,
+           `<path class="edge" d="M ${left.join(" L ")}"/><path class="edge" d="M ${[...right].reverse().join(" L ")}"/>`);
+
+  // Divots and sprinkler heads scattered on the fairway
+  for (let y = 200; y < H - 300; y += 60 + rnd() * 60) {
+    const x = L + 30 + rnd() * (F - 60);
+    out.push(rnd() < .7 ? `<ellipse class="divot" cx="${x}" cy="${y}" rx="${4 + rnd() * 4}" ry="${2 + rnd() * 2}" transform="rotate(${rnd() * 180} ${x} ${y})"/>`
+                        : `<circle class="sprink" cx="${x}" cy="${y}" r="3.5"/>`);
+  }
+
+  // Hazards and trees in the rough at both sides
+  if (L > 40) {
+    for (let y = 260; y < H - 300; y += 130 + rnd() * 120) {
+      for (const side of [0, 1]) {
+        if (!side && L > 190 && marks.some(mk => Math.abs(mk.y - y) < 90)) continue;   // keep the hole signs readable
+        const x0 = side ? W - L + 18 : 8, x1 = side ? W - 8 : L - 18;
+        const r = rnd();
+        if (r < .16 && L > 150) out.push(pondSvg(x0 + (x1 - x0) * (.3 + rnd() * .4), y, Math.min(70, (x1 - x0) * .4), 30 + rnd() * 14, rnd() * 30 - 15));
+        else if (r < .34) {   // a bunker biting into the fairway edge
+          const ex = side ? W - L - wob(y + 200) : L + wob(y);
+          out.push(bunkerSvg(ex + (side ? -10 : 10), y, 34 + rnd() * 18, 16 + rnd() * 8, rnd() * 40 - 20));
+        } else if (r < .42) out.push(flowersSvg(x0 + 10, y, Math.min(120, x1 - x0 - 20), rnd));
+        else {
+          const n = 2 + Math.floor(rnd() * 3);
+          for (let k = 0; k < n; k++) out.push(treeSvg(x0 + rnd() * (x1 - x0), y + rnd() * 80 - 40, 14 + rnd() * 12, rnd() < .4));
+        }
+      }
+    }
+  }
+
+  // Creeks with a wooden bridge where the path crosses (between two stops of the same chapter)
+  const cands = [];
+  for (let i = 1; i < marks.length - 2; i++) if (marks[i].ch === marks[i + 1].ch) cands.push(i);
+  const used = new Set();
+  for (const f of [.32, .68]) {
+    const i = cands.filter(c => !used.has(c)).sort((a, b) => Math.abs(a - f * marks.length) - Math.abs(b - f * marks.length))[0];
+    if (i === undefined) continue;
+    used.add(i);
+    const y = (marks[i].y + marks[i + 1].y) / 2, bx = (marks[i].x + marks[i + 1].x) / 2, ph = rnd() * 6;
+    let d = "";
+    for (let x = -20; x <= W + 20; x += 20) d += `${x === -20 ? "M" : "L"} ${x} ${(y + 12 * Math.sin(x / 90 + ph)).toFixed(1)} `;
+    const by = y + 12 * Math.sin(bx / 90 + ph);
+    out.push(`<path class="creek-edge" d="${d}" stroke-width="40"/><path class="creek" d="${d}" stroke-width="31"/><path class="creek-hi" d="${d}"/>`,
+      `<g transform="translate(${bx} ${by})"><rect class="shade" x="-27" y="-34" width="58" height="72" rx="3"/><rect class="bridge" x="-29" y="-36" width="58" height="72" rx="3"/>
+        <path class="plank" d="${Array.from({ length: 7 }, (_, k) => `M -29 ${-36 + 9 * (k + 1)} H 29`).join(" ")}"/>
+        <path class="rail" d="M -29 -36 V 36 M 29 -36 V 36"/></g>`);
+  }
+
+  // Every stop gets its own spot on the course: range mats, the first tee, a green with a flag
+  marks.forEach((mk, i) => {
+    const { x, y } = mk, dir = wide ? Math.sign(W / 2 - x) || 1 : 1;
+    if (mk.kind === "range") {
+      out.push(`<rect x="${x - 70}" y="${y - 54}" width="140" height="120" rx="12" fill="var(--range)" opacity=".9"/>`,
+        [0, 1, 2, 3].map(j => `<rect class="mat" x="${x - 58 + j * 30}" y="${y + 40}" width="22" height="14" rx="2"/>`).join(""),
+        Array.from({ length: 14 }, () => `<circle class="ball" cx="${x - 60 + rnd() * 120}" cy="${y - 44 + rnd() * 76}" r="2.4"/>`).join(""));
+    } else if (mk.kind === "tee") {
+      out.push(`<rect class="tee" x="${x - 56}" y="${y - 30}" width="112" height="60" rx="10"/>
+        <circle class="marker" cx="${x - 36}" cy="${y}" r="6"/><circle class="marker" cx="${x + 36}" cy="${y}" r="6"/>`);
+    } else if (mk.kind === "hole") {
+      const fut = mk.status === "next", px = x + dir * 24, py = y + 8;
+      out.push(`<g${fut ? ' opacity=".7"' : ""}><circle class="fringe" cx="${x}" cy="${y}" r="56"/><circle class="green" cx="${x}" cy="${y}" r="48"/></g>`,
+        bunkerSvg(x - dir * 62, y + 40, 22, 10, dir * 20),
+        `<circle class="cup" cx="${px}" cy="${py}" r="3.5"/><line class="pole" x1="${px}" y1="${py}" x2="${px}" y2="${py - 52}"/>`,
+        fut ? `<path class="next-flag" d="M ${px} ${py - 52} L ${px + dir * 34} ${py - 44} L ${px} ${py - 35} Z"/><text class="next-text" x="${px + dir * 12}" y="${py - 39}">${mk.hole}</text>`
+            : `<path class="flag" d="M ${px} ${py - 52} L ${px + dir * 36} ${py - 44} L ${px} ${py - 34} Z"/><text class="flag-text" x="${px + dir * 12}" y="${py - 39}">${mk.hole}</text>`,
+        mk.current ? `<circle class="ball" cx="${px - dir * 9}" cy="${py + 5}" r="3.5"/>` : "",
+        mk.status === "paused" ? `<rect class="sign" x="${px - 40}" y="${py + 14}" width="80" height="18" rx="3"/><text class="sign-text" x="${px}" y="${py + 26.5}">SUSPENDED</text>` : "");
+      // a yardage disc on the fairway before each green
+      if (wide && i > 0) {
+        const c = [["#ffffff", "150", "#1d2b21"], ["#cc3a2c", "100", "#fff"], ["#2f6fb5", "200", "#fff"]][i % 3];
+        out.push(`<circle cx="${W / 2 + (i % 2 ? -42 : 42)}" cy="${y - 190}" r="13" fill="${c[0]}" stroke="#000" stroke-opacity=".2"/>
+          <text class="disc-text" x="${W / 2 + (i % 2 ? -42 : 42)}" y="${y - 186}" fill="${c[2]}">${c[1]}</text>`);
+      }
+    }
+  });
+
+  // The tee box where the round starts: markers, a bench and a ball washer
+  out.push(`<rect class="tee" x="${W / 2 - 90}" y="34" width="180" height="62" rx="10"/>
+    <circle class="marker" cx="${W / 2 - 60}" cy="65" r="7"/><circle class="marker" cx="${W / 2 + 60}" cy="65" r="7"/>
+    <rect x="${W / 2 + 110}" y="48" width="44" height="12" rx="2" fill="var(--wood)"/>
+    <circle cx="${W / 2 - 128}" cy="64" r="7" fill="#2f6fb5" stroke="#fff" stroke-width="2"/>`,
+    flowersSvg(W / 2 - 90, 102, 180, rnd));
+  // The clubhouse at the end of the round: roof, terrace with umbrellas and flower beds
+  const cx = W / 2, top = H - 270, cw = Math.min(420, W - 60);
+  out.push(`<rect class="shade" x="${cx - cw / 2 + 8}" y="${top + 8}" width="${cw}" height="130" rx="6"/>
+    <rect class="roof" x="${cx - cw / 2}" y="${top}" width="${cw}" height="130" rx="6"/>
+    <path class="ridge" d="M ${cx - cw / 2} ${top} L ${cx - cw / 2 + 65} ${top + 65} L ${cx + cw / 2 - 65} ${top + 65} L ${cx + cw / 2} ${top} M ${cx - cw / 2} ${top + 130} L ${cx - cw / 2 + 65} ${top + 65} M ${cx + cw / 2 - 65} ${top + 65} L ${cx + cw / 2} ${top + 130}"/>
+    <text class="roof-text" x="${cx}" y="${top + 74}">Clubhouse</text>
+    <rect class="stone" x="${cx - cw / 2 - 10}" y="${top + 136}" width="${cw + 20}" height="96" rx="8"/>
+    ${[-.36, -.12, .12, .36].map((f, k) => umbrellaSvg(cx + f * cw, top + 172 + (k % 2) * 24, 22)).join("")}
+    <circle cx="${cx + .24 * cw}" cy="${top + 210}" r="9" fill="#fff" stroke="#bbb"/><circle cx="${cx + .24 * cw}" cy="${top + 210}" r="4" fill="#c4782a"/>`,
+    flowersSvg(cx - cw / 2 - 10, top + 238, cw + 20, rnd), flowersSvg(cx - cw / 2 - 10, top + 248, cw + 20, rnd));
+  // Hole signs in the left rough: hole number, par and length at every stop
+  if (L > 190) {
+    for (const mk of marks) {
+      const [a, b] = mk.label;
+      out.push(`<line class="yard" x1="${L - 30}" y1="${mk.y}" x2="${L - 8}" y2="${mk.y}"/>
+        <text class="hole-no" x="${L - 40}" y="${mk.y - 2}" text-anchor="end">${esc(a)}</text>
+        <text class="hole-sub" x="${L - 40}" y="${mk.y + 16}" text-anchor="end">${esc(b)}</text>`);
+    }
+  }
+  svg.innerHTML = out.join("");
+}
+
+/* ---------- The golf bag: one club per skill area ---------- */
+const CLUBS = ["Driver", "3 Wood", "Irons", "Wedge", "Putter", "Hybrid", "5 Wood", "Sand wedge"];
+function drawBag(names) {
+  const n = names.length, cx = 280, out = [];
+  const HEIGHT = { "Driver": 34, "3 Wood": 46, "5 Wood": 52, "Hybrid": 56, "Irons": 60, "Wedge": 54, "Sand wedge": 58, "Putter": 70 };
+  // a club head drawn at the top of its shaft; sx flips it so heads fan outwards
+  const head = (type, x, y, sx) => {
+    const sc = type === "Driver" ? 1.6 : /Wood|Hybrid/.test(type) ? 1.35 : 1.3;
+    const t = `transform="translate(${x} ${y}) scale(${sx * sc} ${sc})"`;
+    if (/Driver|Wood|Hybrid/.test(type)) return `<g ${t}>
+        <path class="wood" d="M -2 2 C -5 -4, 4 -11, 15 -11 C 27 -11, 32 -3, 27 4 C 20 8, 4 8, -2 2 Z"/>
+        <path class="crown" d="M 6 -7 C 12 -9.5, 20 -9.5, 26 -4"/><path class="face" d="M 1 5 C 9 8, 18 8, 26 4"/>
+        <circle class="badge-c" cx="15" cy="-2" r="1.6"/></g>`;
+    if (type === "Putter") return `<g ${t}><path class="wood" d="M -2 -3 L 24 -3 Q 27 -3 27 0 L 27 6 L -2 6 Z"/><path class="face" d="M 0 6 L 26 6"/></g>`;
+    const lofted = /Wedge/.test(type);
+    return `<g ${t}><path class="steel" d="${lofted ? "M -1 -3 L 6 -8 Q 23 -7 25 2 Q 14 11 0 7 Z" : "M -1 -2 L 4 -4 L 22 -2 L 24 6 Q 12 9 0 6 Z"}"/>
+      <path class="groove" d="M 6 0 L 20 0 M 6 3 L 20 3"/></g>`;
+  };
+  const heads = [];
+  out.push(`<ellipse class="gshadow" cx="${cx}" cy="384" rx="110" ry="9"/>`,
+    `<path class="strap" d="M 218 160 C 166 212, 170 304, 228 334"/>`,
+    `<ellipse class="opening" cx="${cx}" cy="120" rx="62" ry="13"/>`);
+  // clubs: shafts go into the bag, heads at different heights, the irons are a small set
+  names.forEach((name, k) => {
+    const off = k - (n - 1) / 2, type = CLUBS[k % CLUBS.length], sx = off < 0 ? -1 : 1;
+    const bx = cx + off * 19, hx = bx + off * 10, hy = HEIGHT[type] || 50;
+    if (type === "Irons") {
+      [-8, 0, 8].forEach((d, j) => {
+        out.push(`<line class="shaft" x1="${bx + d}" y1="128" x2="${hx + d}" y2="${hy + j * 6 + 4}"/>`, head(type, hx + d, hy + j * 6, sx));
+      });
+    } else {
+      out.push(`<line class="shaft" x1="${bx}" y1="128" x2="${hx}" y2="${hy + 4}"/>`, head(type, hx, hy, sx));
+    }
+    heads.push({ name, type, x: hx + sx * 12, y: hy - 2 });
+  });
+  // the bag itself, in the club's green with a gold trim
+  out.push(`<path class="body" d="M 218 128 C 211 220, 214 300, 226 352 Q 280 365 334 352 C 346 300, 349 220, 342 128 Z"/>
+    <path class="shadeR" d="M 318 132 C 327 220, 327 300, 318 354 Q 328 354 334 352 C 346 300, 349 220, 342 128 Z"/>
+    <path class="stitch" d="M 226 140 C 221 220, 223 300, 233 344 M 334 140 C 339 220, 337 300, 327 344"/>
+    <path class="cuff" d="M 209 118 Q 280 136 351 118 L 351 140 Q 280 158 209 140 Z"/>
+    <path class="stitch" d="M 212 136 Q 280 153 348 136"/>
+    <rect class="pocket" x="248" y="156" width="66" height="28" rx="8"/><path class="zip" d="M 254 164 H 308"/>
+    <path class="pocket" d="M 233 196 C 229 252, 233 302, 243 334 L 318 334 C 327 302, 331 252, 327 196 Q 280 186 233 196 Z"/>
+    <path class="zip" d="M 238 206 Q 280 196 322 206 M 322 206 C 325 250, 322 300, 314 326"/>
+    <path class="shadeR" d="M 306 198 C 316 250, 316 300, 310 334 L 318 334 C 327 302, 331 252, 327 196 Z"/>
+    <path class="trim" d="M 224 336 Q 280 349 336 336 L 334 353 Q 280 366 226 353 Z"/>
+    <rect class="foot" x="250" y="358" width="60" height="16" rx="4"/>
+    <rect class="trim" x="337" y="170" width="10" height="42" rx="4"/>`);
+  // callouts: club name and skill area, left and right of the bag
+  const half = Math.ceil(n / 2);
+  heads.forEach((c, k) => {
+    const left = k < half, row = left ? k : k - half;
+    const tx = left ? 150 : 410, ty = 58 + row * 66;
+    out.push(`<path class="lead" d="M ${left ? tx + 8 : tx - 8} ${ty - 5} L ${c.x} ${c.y}"/><circle class="dotc" cx="${c.x}" cy="${c.y}" r="2.5"/>
+      <text class="club-name" x="${tx}" y="${ty}" text-anchor="${left ? "end" : "start"}">${esc(c.type)}</text>
+      <text class="club-group" x="${tx}" y="${ty + 16}" text-anchor="${left ? "end" : "start"}">${esc(c.name)}</text>`);
+  });
+  return out.join("");
+}
+
 function render(data) {
   let side = 0;
   const allStops = [];
+  const flat = data.chapters.flatMap(ch => ch.stops);
+  const info = scorecard(flat);
+  const map = drawMap(flat, info);
 
-  for (const ch of data.chapters) {
+  data.chapters.forEach((ch, ci) => {
     const h = document.createElement("div");
     h.className = "chapter";
     h.innerHTML = `<span class="chapter-label"><small>${esc(ch.kicker)}</small>${esc(ch.title)}</span>`;
     tl.appendChild(h);
     for (const s of ch.stops) {
       const el = document.createElement("article");
-      el.className = `stop ${side++ % 2 ? "right" : "left"} ${s.status}${s.milestone ? " milestone" : ""}`;
-      const badge = s.status === "now" ? `<span class="badge">In progress</span>`
-                  : s.status === "next" ? `<span class="badge next">Coming up</span>`
-                  : s.status === "paused" ? `<span class="badge">Paused · pivoted</span>` : "";
-      const storyLabel = s.storyLabel || (s.status === "next" ? "Why" : "The hard part");
+      el.id = s.id;
+      const r = info[s.id];
+      const isCurrent = map.current && map.current.s === s;
+      el.className = `stop ${side++ % 2 ? "right" : "left"} ${s.status}${s.milestone ? " milestone" : ""}${isCurrent ? " current" : ""}`;
+      const badge = isCurrent ? `<span class="badge">On this hole</span>`
+                  : s.status === "now" ? `<span class="badge">In play</span>`
+                  : s.status === "next" ? `<span class="badge">Coming up</span>`
+                  : s.status === "paused" ? `<span class="badge">Play suspended</span>` : "";
+      const bar = r.kind === "range" ? `<span>Driving range</span>`
+                : r.kind === "tee" ? `<span>First tee</span>`
+                : r.kind === "club" ? `<span>Hole ${r.hole}</span><span>The clubhouse</span>`
+                : `<span>Hole ${r.hole}</span><span>Par ${r.par}</span><span>${fmtN(r.yards)} yds</span>`;
+      const storyLabel = s.storyLabel || (s.status === "next" ? "Caddie's note" : "Tricky lie");
       const skills = s.skills || [];
       const prog = s.progress && s.status === "next"
         ? `<div class="progress"><div class="bar"><span style="width:${Math.round(100 * s.progress.passed / s.progress.total)}%"></span></div>${s.progress.passed} of ${s.progress.total} modules done</div>` : "";
       el.innerHTML = `
         <div class="dot"></div>
         <div class="card">
-          <div class="meta">${esc(s.date)} ${badge}</div>
+          <div class="scorebar">${bar}${badge}</div>
+          <div class="meta">${esc(s.date)}</div>
           <h3>${esc(s.title)}</h3>
           <p class="what">${esc(s.what)}</p>
           ${prog}
@@ -272,37 +1174,65 @@ function render(data) {
           ${s.links ? `<div class="links">${s.links.map(l => `<a href="${esc(safeHref(l.href))}">${esc(l.label)}</a>`).join("")}</div>` : ""}
         </div>`;
       tl.appendChild(el);
-      allStops.push({ el, data: s });
+      allStops.push({ el, data: s, ch: ci });
     }
-  }
+  });
 
-  /* Stats, activity, last updated */
+  /* Stats, where I am, activity, last updated */
   const learned = new Set(allStops.filter(s => s.data.status !== "next").flatMap(s => s.data.skills || []));
-  const built = allStops.filter(s => s.data.status !== "next" && !s.data.milestone).length;
+  const holesPlayed = flat.filter(s => s.status !== "next" && info[s.id].kind === "hole").length;
+  const played = map.current ? info[map.current.s.id].played : 0;
   document.getElementById("stats").innerHTML =
-    `<li><b>${built}</b><span>projects</span></li>
+    `<li><b>${holesPlayed}</b><span>holes played</span></li>
      <li><b>${learned.size}</b><span>skills learned</span></li>
-     <li><b>${data.chapters.length}</b><span>chapters</span></li>`;
+     <li><b>${fmtN(played)}</b><span>yards played</span></li>`;
+  if (map.current && map.current.r && map.current.r.hole) {
+    const cur = map.current.s, nx = map.next.s, nr = info[nx.id];
+    document.getElementById("hereCaption").innerHTML =
+      `You are on: <b>Hole ${info[cur.id].hole}</b> (${esc(shortName(cur.title))}) · ${fmtN(played)} yds played · next: <b>Hole ${nr.hole}</b> (${nr.kind === "club" ? "the clubhouse" : esc(shortName(nx.title))})`;
+  }
   if (data.activity) {
     const a = document.getElementById("activity");
-    a.innerHTML = `<i></i><b>Latest activity</b> · ${esc(fmtDay(data.activity.date))} · ${esc(data.activity.text)}`;
+    a.innerHTML = `<i></i><span><b>Latest activity</b> · ${esc(fmtDay(data.activity.date))} · ${esc(data.activity.text)}</span>`;
     a.hidden = false;
   }
   if (data.updated) document.getElementById("updated").textContent = fmtMonth(data.updated);
 
-  /* Toolbox */
+  /* The scorecard table: one column per hole */
+  const cols = flat.filter(s => info[s.id].hole);
+  const cell = (s, html, cls = "") => `<td class="${cls}${s.status === "next" ? " fut" : ""}"><a href="#${esc(s.id)}" title="${esc(s.title)}">${html}</a></td>`;
+  const playedCols = cols.filter(s => s.status !== "next" && info[s.id].kind === "hole");
+  const curHole = map.current && map.current.r && map.current.r.hole;
+  document.getElementById("scorecard").innerHTML = `
+    <thead><tr><th>Hole</th>${cols.map(s => `<th>${info[s.id].hole}</th>`).join("")}<th>Total</th></tr></thead>
+    <tbody>
+      <tr><th>Stop</th>${cols.map(s => cell(s, esc(stopShort(s, info[s.id])))).join("")}<td class="total">${playedCols.length} played</td></tr>
+      <tr><th>Par</th>${cols.map(s => cell(s, info[s.id].par || "–")).join("")}<td class="total">${playedCols.reduce((t, s) => t + info[s.id].par, 0)}</td></tr>
+      <tr><th>Yards</th>${cols.map(s => cell(s, info[s.id].yards ? fmtN(info[s.id].yards) : "–")).join("")}<td class="total">${fmtN(played)}</td></tr>
+      <tr><th>Played</th>${cols.map(s => {
+        const isCur = map.current && map.current.s === s;
+        return isCur ? cell(s, "<span>✓</span>", "cur") : s.status === "paused" ? cell(s, "⏸", "susp") : s.status === "next" ? cell(s, "") : cell(s, "✓", "ok");
+      }).join("")}<td class="total">${curHole ? `on hole ${curHole}` : ""}</td></tr>
+    </tbody>`;
+
+  /* Golf bag (toolbox): one club per skill area */
   const groups = data.groups || {};
-  const placed = new Set(Object.values(groups).flat());
-  const other = [...learned].filter(k => !placed.has(k));
+  const placedSkills = new Set(Object.values(groups).flat());
+  const other = [...learned].filter(k => !placedSkills.has(k));
   const all = { ...groups, ...(other.length ? { Other: other } : {}) };
-  document.getElementById("toolbox").innerHTML = Object.entries(all)
-    .map(([name, list]) => [name, list.filter(k => learned.has(k))])
-    .filter(([, list]) => list.length)
-    .map(([name, list]) => `<div class="group"><h4>${esc(name)}</h4><ul class="tags">${list.map(k => `<li>${esc(k)}</li>`).join("")}</ul></div>`)
+  const shown = Object.entries(all).map(([name, list]) => [name, list.filter(k => learned.has(k))]).filter(([, list]) => list.length);
+  document.getElementById("bag").innerHTML = drawBag(shown.map(([name]) => name));
+  const nCourses = flat.filter(s => s.course).length;
+  const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  if (nCourses) document.getElementById("courseCount").textContent = WORDS[nCourses] || nCourses;
+  document.getElementById("toolbox").innerHTML = shown
+    .map(([name, list], k) => `<div class="group"><h4><span class="club-tag">${esc(CLUBS[k % CLUBS.length])}</span>${esc(name)}</h4><ul class="tags">${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`)
     .join("");
 
-  /* The winding line: a smooth curve through every dot */
+  /* The path down the fairway, with Toni walking it as you scroll */
+  const band = document.getElementById("course");
   const pBase = document.getElementById("pBase"), pDone = document.getElementById("pDone"), pFuture = document.getElementById("pFuture");
+  const tip = document.getElementById("tipHiker");
   const lastDoneIdx = allStops.map(s => s.data.status !== "next").lastIndexOf(true);
   const curve = pts => {
     if (!pts.length) return "";
@@ -313,15 +1243,20 @@ function render(data) {
     }
     return d;
   };
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let doneLen = 0;
+  function placeTip(len) {
+    const p = pDone.getPointAtLength(Math.max(0, Math.min(doneLen, len)));
+    tip.style.transform = `translate(${p.x - tip.offsetWidth * 0.55}px, ${p.y - tip.offsetHeight * 0.97}px)`;
+  }
   function onScroll() {
-    if (reduce) { pDone.style.strokeDashoffset = 0; return; }
+    if (reduce) { pDone.style.strokeDashoffset = 0; placeTip(doneLen); return; }
     const box = tl.getBoundingClientRect();
     const bb = pDone.getBBox();
     const progress = Math.min(1, Math.max(0, (innerHeight * 0.7 - box.top) / (bb.y + bb.height)));
     pDone.style.strokeDashoffset = doneLen * (1 - progress);
+    placeTip(doneLen * progress);
   }
+  let lastSize = "";
   function layout() {
     if (!allStops.length) return;
     const box = tl.getBoundingClientRect();
@@ -329,25 +1264,42 @@ function render(data) {
       const r = el.querySelector(".dot").getBoundingClientRect();
       return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
     });
-    const done = [{ x: pts[0].x, y: 0 }, ...pts.slice(0, lastDoneIdx + 1)];
+    const done = [{ x: pts[0].x, y: -84 }, ...pts.slice(0, lastDoneIdx + 1)];
     pBase.setAttribute("d", curve(done));
     pDone.setAttribute("d", curve(done));
     pFuture.setAttribute("d", curve(pts.slice(Math.max(lastDoneIdx, 0))));
     doneLen = pDone.getTotalLength();
     pDone.style.strokeDasharray = doneLen;
     onScroll();
+    const size = band.clientWidth + "x" + band.clientHeight;
+    if (size !== lastSize) {
+      lastSize = size;
+      const bb = band.getBoundingClientRect();
+      drawCourse(band, allStops.map(({ el, data: s, ch }) => {
+        const r = el.querySelector(".dot").getBoundingClientRect(), inf = info[s.id];
+        return { x: r.left + 11 - bb.left, y: r.top + 11 - bb.top, ch, kind: inf.kind, hole: inf.hole, status: s.status,
+                 current: map.current && map.current.s === s, label: holeLabel(inf) };
+      }));
+    }
   }
 
-  /* Reveal cards and count skills as they appear */
+  /* Reveal cards; the scorecard counter follows the round as cards appear */
   const counted = new Set();
+  let lastHole = 0, yards = 0;
   const counter = document.getElementById("counter"), countNum = document.getElementById("countNum");
+  const holeNum = document.getElementById("holeNum"), yardNum = document.getElementById("yardNum");
   const io = new IntersectionObserver(entries => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       e.target.classList.add("visible");
-      const s = allStops.find(x => x.el === e.target).data;
-      if (s.status !== "next") (s.skills || []).forEach(k => counted.add(k));
+      const s = allStops.find(x => x.el === e.target).data, r = info[s.id];
+      if (s.status !== "next") {
+        (s.skills || []).forEach(k => counted.add(k));
+        if (r.hole && r.hole > lastHole) { lastHole = r.hole; yards = r.played; }
+      }
       countNum.textContent = counted.size;
+      holeNum.textContent = lastHole || "-";
+      yardNum.textContent = fmtN(yards);
       counter.classList.toggle("show", counted.size > 0);
       io.unobserve(e.target);
     }
@@ -357,6 +1309,7 @@ function render(data) {
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", layout);
   new ResizeObserver(layout).observe(tl);
+  if (document.fonts) document.fonts.ready.then(layout);
   layout();
 }
 </script>
