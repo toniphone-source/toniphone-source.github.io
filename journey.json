@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-17",
   "activity": {
-    "date": "2026-12-06",
-    "text": "Updated the course materials: Self-checks: one OK/NOK per TODO, each TODO tested on its own"
+    "date": "2026-12-17",
+    "text": "Finished Course 7: all 4 modules pass"
   },
   "chapters": [
     {
@@ -221,6 +221,28 @@
               "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
             }
           ]
+        },
+        {
+          "id": "langgraph-course-7-evals",
+          "course": "langgraph-course-7-evals",
+          "date": "December 2026",
+          "title": "Course 7: Evals, or proving an agent works",
+          "what": "I built an eval harness for a coffee shop agent: a fixed set of test cases, graders that check both its answers and the tools it called, Claude as a grader that I measured against my own grades, and a graph that runs two versions of the agent many times and says whether the new one may ship.",
+          "skills": [
+            "Evals",
+            "Code graders",
+            "Trajectory checks",
+            "LLM-as-judge",
+            "Release decisions"
+          ],
+          "story": "What clicked was that one good run proves nothing. The same test can pass once and fail the next time, so I had to run every case several times and compare the old and new version case by case. Checking what the agent did, not just what it said, caught the old prompt placing an order nobody had confirmed.",
+          "status": "done",
+          "links": [
+            {
+              "label": "Get the course →",
+              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
+            }
+          ]
         }
       ]
     },
@@ -229,27 +251,6 @@
       "kicker": "Chapter 5",
       "title": "Coming up",
       "stops": [
-        {
-          "id": "langgraph-course-7-evals",
-          "course": "langgraph-course-7-evals",
-          "date": "Next",
-          "title": "Course 7: Evals, or proving an agent works",
-          "what": "How to prove an agent works: a fixed set of test questions, automatic grading of both its answers and its actions, Claude as a grader that I check against my own grades, and a clear yes or no before a new version goes live.",
-          "skills": [
-            "Evals",
-            "Automated tests",
-            "LLM-as-judge",
-            "Release decisions"
-          ],
-          "story": "What I want to get out of it: being able to show evidence that an agent is reliable, not just a demo that looked fine once.",
-          "status": "next",
-          "links": [
-            {
-              "label": "Preview the course →",
-              "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
-            }
-          ]
-        },
         {
           "id": "langgraph-course-8-agent-sdk",
           "course": "langgraph-course-8-agent-sdk",
@@ -269,7 +270,11 @@
               "label": "Preview the course →",
               "href": "https://github.com/toniphone-source/LangGraph_CustomCourse"
             }
-          ]
+          ],
+          "progress": {
+            "passed": 3,
+            "total": 4
+          }
         },
         {
           "id": "langgraph-course-9-observability",
@@ -341,7 +346,12 @@
       "Dynamic tools",
       "Agent harness",
       "Permissions & hooks",
-      "Context management"
+      "Context management",
+      "Evals",
+      "Code graders",
+      "Trajectory checks",
+      "LLM-as-judge",
+      "Release decisions"
     ],
     "LangGraph": [
       "LangGraph",
